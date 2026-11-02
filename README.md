@@ -1,0 +1,37 @@
+# scientific-writing-set
+
+과학 논문 원고를 한 단위씩, 모든 문장을 근거와 대조하며 쓰는 Claude Code 플러그인이다.
+
+## 설치
+
+```
+/plugin marketplace add fellow192837-gif/scientific-writing-set
+/plugin install scientific-writing-set@fellow192837-plugins
+```
+
+비공개 저장소인 동안은 저장소 읽기 권한과 이 기기의 GitHub 인증(`gh auth login` 뒤 `gh auth setup-git`)이 필요하다.
+
+## 구성
+
+| 구성 | 위치 | 하는 일 |
+|---|---|---|
+| scientific-writing | `skills/scientific-writing/` | 작업 폴더를 만들고 절 지도 → brief → 서술 → 차가운 독자 → 정확성 검토 → 전달을 조율한다 |
+| structuring-scientific-prose | `skills/structuring-scientific-prose/` | 단위의 내용을 고르고 순서를 정해 `section-map.md`, `brief.md`를 만든다 |
+| writing-methods-sections | `skills/writing-methods-sections/` | brief로 Methods를 쓴다 |
+| writing-results-sections | `skills/writing-results-sections/` | brief로 Results를 쓴다 |
+| chaining-evidence | `skills/chaining-evidence/` | brief로 Introduction·Discussion처럼 근거를 잇는 논증을 쓴다 |
+| cold-reader | `agents/cold-reader.md` | 연구를 모르는 독자로 한 번 읽고 걸리는 곳만 적는다 |
+| accuracy-reviewer | `agents/accuracy-reviewer.md` | 문장마다 근거와, 인용마다 원문과 대조한다 |
+| 스크립트 | `skills/scientific-writing/scripts/` | 말뭉치 PDF 추출(`extract_corpus.py`)과 점검, 계수 프로필, 주석 검사, 초안 자동 검사(`check_draft.py`) |
+
+스크립트는 `python -I -X utf8 <스크립트> ...`로 실행하고 `pymupdf`가 필요하다. 쓰는 법은 각 파일 첫머리에 있다.
+
+## 프로젝트에 두는 것
+
+절별 프로필·규칙(예: `references/analysis/profiles/methods-rules.md`), 원고별 결정, 원고 보호 훅은 각 논문 저장소에 둔다. 스킬은 프로젝트에 그런 문서가 있으면 읽고 따른다.
+
+## 판 올리기
+
+고친 뒤 `plugin.json`의 `version`을 올리고 푸시한다. 판이 바뀌지 않으면 설치한 사람에게 새 커밋이 가지 않는다. 받는 쪽은 `/plugin marketplace update fellow192837-plugins`로 갱신한다.
+
+이전 판과 시험 기록은 `agents-claude` 저장소의 `skills/scientific-writing-set/`에 있다(2026-11-02까지의 원본).

@@ -1,0 +1,14 @@
+{
+  "name": "fellow192837-plugins",
+  "description": "과학 논문 원고를 단위마다 근거와 대조하며 쓰는 도구",
+  "owner": {
+    "name": "Yongju Jang"
+  },
+  "plugins": [
+    {
+      "name": "scientific-writing-set",
+      "source": "./plugins/scientific-writing-set",
+      "description": "절 지도 → brief → 서술 → 차가운 독자 → 정확성 검토로 원고를 쓰는 스킬 5개, 검토 에이전트 2개, 말뭉치·초안 검사 스크립트"
+    }
+  ]
+}
