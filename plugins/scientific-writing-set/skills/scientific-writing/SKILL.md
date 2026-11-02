@@ -21,7 +21,7 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 | `cold-read/` | 3단계 C2절에서, 서술을 마친 직후 읽는다 | [차가운 독자](references/cold-reader.md) |
 | `check/accuracy-<회차>.md` | 3단계 C3절에서, 차가운 독자 지적을 고친 직후 읽는다 | [정확성 검토](references/accuracy-review.md) |
 
-프로젝트에 `cold-reader`·`accuracy-reviewer` 에이전트 정의(`.claude/agents/`)가 있으면 두 검토는 그 에이전트로 돌린다. 지시문은 위 참조 파일과 같다.
+두 검토는 이 플러그인의 에이전트 `scientific-writing-set:cold-reader`, `scientific-writing-set:accuracy-reviewer`로 돌린다. 지시문은 위 참조 파일과 같다. 에이전트가 없는 환경에서는 참조 파일의 지시문을 그대로 하위 에이전트에 준다.
 
 서술 스킬(writing-methods-sections, writing-results-sections, chaining-evidence)은 이 스킬의 `references/`를 함께 쓴다. 다섯 스킬은 한 세트로 설치한다.
 
