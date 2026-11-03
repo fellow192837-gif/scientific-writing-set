@@ -22,7 +22,7 @@
 | chaining-evidence | `skills/chaining-evidence/` | brief로 Introduction·Discussion처럼 근거를 잇는 논증을 쓴다 |
 | cold-reader | `agents/cold-reader.md` | 연구를 모르는 독자로 한 번 읽고 걸리는 곳만 적는다 |
 | accuracy-reviewer | `agents/accuracy-reviewer.md` | 문장마다 근거와, 인용마다 원문과 대조한다 |
-| 스크립트 | `skills/scientific-writing/scripts/` | 말뭉치 PDF 추출(`extract_corpus.py`)과 점검, 계수 프로필, 주석 검사, 초안 자동 검사(`check_draft.py`) |
+| 스크립트 | `skills/scientific-writing/scripts/` | 말뭉치 PDF 추출(`extract_corpus.py`)과 점검, 계수 프로필, 주석 검사, 초안 자동 검사(`check_draft.py`), 수정 추적 docx의 원문·수락 판 추출(`extract_tracked_changes.py`) |
 
 스크립트는 `python -I -X utf8 <스크립트> ...`로 실행하고 `pymupdf`가 필요하다. 쓰는 법은 각 파일 첫머리에 있다.
 

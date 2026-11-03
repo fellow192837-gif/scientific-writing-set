@@ -1,7 +1,9 @@
 """초안 문단을 절별 규칙의 기계 검사 항목으로 검사한다(문단 루프의 "자동 검사" 단계).
 
-쓰는 법: python -I -X utf8 check_draft.py <초안.txt> <절 머리글자 I|M|R|D>
+쓰는 법: python -I -X utf8 check_draft.py <초안.txt> <절 머리글자 I|M|R|D> [--flag-these]
   초안.txt: 빈 줄로 문단을 나눈다. '#'로 시작하는 줄과 문장 부호 없이 끝나는 짧은 줄은 소제목으로 보고 건너뛴다.
+  --flag-these: 'these'가 든 문장을 "확인"으로 표시한다(지시 대상이 하나로 정해지는지 사람이 본다).
+    프로젝트 규칙에 'these' 제한이 있을 때만 켠다. 기본은 끔.
 
 검사 항목과 기준값은 아래 RULES에 있고, 근거는 프로젝트의 규칙 문서(예: profiles/methods-rules.md)다.
 "오류"는 고쳐야 하는 것, "확인"은 사람이 보고 판단할 것이다.
@@ -19,7 +21,7 @@ RULES = {
 }
 
 
-def main(path, sec):
+def main(path, sec, flag_these=False):
     r = RULES[sec]
     text = open(path, encoding="utf-8").read()
     paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip() and not p.strip().startswith("#")]
@@ -35,8 +37,8 @@ def main(path, sec):
         conn = 0
         for si, s in enumerate(ss, 1):
             f = e.features(s)
-            if f["these"]:
-                msgs.append(("오류", f"[{si}] 'these' 사용 금지(사용자 규칙)"))
+            if flag_these and f["these"]:
+                msgs.append(("확인", f"[{si}] 'these': 앞 문장의 명사 하나를 가리키는지 확인(프로젝트 규칙)"))
             if f["british"]:
                 msgs.append(("오류", f"[{si}] 영국식 철자: {f['british']}"))
             if f["words"] > r["long"]:
@@ -57,4 +59,5 @@ def main(path, sec):
 
 
 if __name__ == "__main__":
-    sys.exit(1 if main(sys.argv[1], sys.argv[2]) else 0)
+    args = [a for a in sys.argv[1:] if a != "--flag-these"]
+    sys.exit(1 if main(args[0], args[1], "--flag-these" in sys.argv) else 0)

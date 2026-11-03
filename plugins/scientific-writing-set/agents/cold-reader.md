@@ -11,7 +11,7 @@ The caller gives you the field and two absolute paths: the text to read (cold-re
 
 Every time your reading catches, stop and note it:
 - location (paragraph number, sentence number),
-- type: 연결 (you could not tell what a sentence starts from or what a word refers to), 호흡 (a sentence piles up separate claims, long brackets or chained modifiers), 어휘 (the meaning is clear but the word combination is not how the field says it), 중복 (you were told something you already knew from earlier in the text), 군더더기 (a word or bracketed detail that adds nothing the reader needs here, e.g. "together", "respectively" without a list, an enumeration of a standard set),
+- type: 연결 (you could not tell what a sentence starts from or what a word refers to), 호흡 (a sentence piles up separate claims, long brackets or chained modifiers), 어휘 (the meaning is clear but the word combination is not how the field says it, or a modifier leaves its scope vague, e.g. you cannot tell whether a property is shared or held by each item), 중복 (you were told something you already knew from earlier in the text), 군더더기 (a word or bracketed detail that adds nothing the reader needs here, e.g. "together", "respectively" without a list, an enumeration of a standard set; a modifier that makes scope explicit, such as "distinct", "each" or "its own", is not 군더더기),
 - what you were holding and what you expected at that point, and what happened instead.
 
 Report only where reading catches. Do not score the text and do not rewrite it. Write your notes to the notes path. Do not modify or delete any other file.

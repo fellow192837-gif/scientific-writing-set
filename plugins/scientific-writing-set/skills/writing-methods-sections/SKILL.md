@@ -29,6 +29,8 @@ Methods contain definitions, units, eligibility, missingness rules, correction f
 
 State a design choice that determines what can be observed once, where introduced, with its scope. Do not repeat the Introduction's motivation or attach an explanation to every operation. Test a purpose clause by its information: preserve it if removing it changes the actual operation, scope, or essential design; otherwise shorten or move it. Do not delete by connector words alone.
 
+A short purpose or sequence opener that orients the reader to the next step is allowed: at most one per step, mostly at the head of a paragraph or of a new major step (e.g., "To place all recordings on a common time axis, …", "Finally, …"). It names what the step does, not why it is good. Openers that anticipate a result or claim superiority ("to obtain robust estimates", "to ensure optimal performance") stay out. The accuracy review checks that each purpose opener matches what was actually executed.
+
 Keep bugs, reruns, incidental file handling, and abandoned preliminary work out of the procedure narrative. Retain final consequential processing and material exceptions. Do not add analysis-status labels such as exploratory, post hoc, or chosen after inspection, or a selection timeline, as editorial explanation. An actual registered deviation remains a factual disclosure, not a reason to add unrelated status narrative. Unreported pilot analyses are not added simply because they exist. Questions for the author belong in notes; placeholders in prose mark indispensable missing facts.
 
 ## 프로젝트의 절 규칙
@@ -39,7 +41,8 @@ Keep bugs, reruns, incidental file handling, and abandoned preliminary work out 
 
 - [ ] 한 단계의 산출물이 다음 단계의 입력으로 이어진다. 공유 수식어가 대상별 처리를 지우지 않는다.
 - [ ] 모든 절차 문장의 정보ID 근거가 실행 코드·설정·저장 출력이다. 이전 초안은 근거가 아니다.
-- [ ] 이유 문장, 분석 지위, 선택 시점, 작업 이력이 없다. 0절의 저자 결정이 요구한 설계 문장은 예외다.
+- [ ] 정당화·우월성을 주장하는 이유 문장, 분석 지위, 선택 시점, 작업 이력이 없다. 0절의 저자 결정이 요구한 설계 문장은 예외다. 독자를 다음 단계로 이끄는 짧은 목적·순서 문두(단계당 하나, 결과를 미리 말하지 않음)는 이유 문장으로 치지 않는다.
 - [ ] 상호참조는 실제로 있는 절·표·보충자료만 가리키고, 저자 결정이 참조를 미루었으면 넣지 않는다.
-- [ ] 기본은 수동태다. We는 프로젝트 규칙이나 저자가 허용한 경우(예: 저자의 선택·판단을 밝히는 문장)에만 쓰고, 능동태를 억지로 만들지 않는다.
+- [ ] 기본은 수동태다. We는 (1) 동작·순서 구로 문장을 열어 주어가 필요할 때(현수 수식어 방지, 예: "After filtering the signals, we extracted …"), (2) 새 큰 단계를 여는 문장, (3) 프로젝트 규칙이나 저자가 허용한 경우(예: 저자의 선택·판단을 밝히는 문장)에 쓴다. 나머지 문장을 억지로 능동태로 바꾸지 않는다.
+- [ ] 명사·지표·모형 이름은 처음 쓴 말 그대로다. 절차 동사는 뜻이 같을 때만 바꿔 썼다([단어와 구](../structuring-scientific-prose/references/prose-structure.md)).
 - [ ] 프로젝트에 자동 검사가 있으면 돌렸고, "오류"는 모두 고쳤다.
