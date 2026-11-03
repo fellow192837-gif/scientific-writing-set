@@ -33,6 +33,20 @@ A short purpose or sequence opener that orients the reader to the next step is a
 
 Keep bugs, reruns, incidental file handling, and abandoned preliminary work out of the procedure narrative. Retain final consequential processing and material exceptions. Do not add analysis-status labels such as exploratory, post hoc, or chosen after inspection, or a selection timeline, as editorial explanation. An actual registered deviation remains a factual disclosure, not a reason to add unrelated status narrative. Unreported pilot analyses are not added simply because they exist. Questions for the author belong in notes; placeholders in prose mark indispensable missing facts.
 
+## Sentence and paragraph defaults
+
+The defaults below apply unless the project's section rules say otherwise.
+
+- **Tense:** report what was done in the past tense. Stable properties of an instrument or dataset (number of items, published reliability) may take the present tense.
+- **Carry the output forward:** let the product of one step become the subject of the next sentence ("The resulting images …", "Regional time series …").
+- **Connectors:** at most one sentence-initial connector per paragraph, not counting the purpose or sequence opener above. Show sequence by the order of the sentences and by "then".
+- **"these":** use it only when it points to a single noun in the immediately preceding sentence. If the referent is farther back or could be one of several, repeat the noun.
+- **One new object per paragraph:** one step, one instrument, or one analysis.
+- **Paragraph opening:** under a new subheading, open with the new object as the subject. Within the same subheading, open by picking up the previous paragraph's object or output.
+- **Paragraph close:** close on a procedure. Do not close on an interpretation or a hand-off to the next section. Results inside Methods are limited to sample and exclusion counts.
+
+Numeric thresholds such as sentence length or sentences per paragraph are not set here. Take them from the project's lab-corpus count profile (`../scientific-writing/scripts/profile_counts.py`) and record them in the project's section rules.
+
 ## 프로젝트의 절 규칙
 
 프로젝트에 Methods 규칙 문서(예: `references/analysis/profiles/methods-rules.md`)나 자동 검사 스크립트(예: scientific-writing 스킬 폴더의 `scripts/check_draft.py`)가 있으면, 서술을 시작하기 전에 규칙 문서를 읽고 C2절로 넘기기 전에 검사를 돌린다. 검사 출력과 처리(고침 / 유지와 이유)를 `draft.md` C절에 적는다. 프로젝트 규칙이 이 스킬의 기본값과 다르면 프로젝트 규칙을 따른다.
@@ -45,4 +59,5 @@ Keep bugs, reruns, incidental file handling, and abandoned preliminary work out 
 - [ ] 상호참조는 실제로 있는 절·표·보충자료만 가리키고, 저자 결정이 참조를 미루었으면 넣지 않는다.
 - [ ] 기본은 수동태다. We는 (1) 동작·순서 구로 문장을 열어 주어가 필요할 때(현수 수식어 방지, 예: "After filtering the signals, we extracted …"), (2) 새 큰 단계를 여는 문장, (3) 프로젝트 규칙이나 저자가 허용한 경우(예: 저자의 선택·판단을 밝히는 문장)에 쓴다. 나머지 문장을 억지로 능동태로 바꾸지 않는다.
 - [ ] 명사·지표·모형 이름은 처음 쓴 말 그대로다. 절차 동사는 뜻이 같을 때만 바꿔 썼다([단어와 구](../structuring-scientific-prose/references/prose-structure.md)).
+- [ ] 한 문단에 새 대상 하나다. 문단은 절차로 닫고, 첫 문장은 새 대상이나 앞 문단의 산출물을 주어로 받는다. 'these'는 바로 앞 문장의 명사 하나만 가리킨다.
 - [ ] 프로젝트에 자동 검사가 있으면 돌렸고, "오류"는 모두 고쳤다.
