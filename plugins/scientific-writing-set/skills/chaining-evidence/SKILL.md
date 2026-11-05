@@ -13,11 +13,13 @@ description: Writes argument prose from a completed brief.md that links verified
 
 입력은 완료 조건을 충족한 작업 폴더의 `brief.md`다. 산출물은 같은 폴더의 `draft.md`이며, 형식과 완료 조건은 [독자로 읽으며 쓰기](../scientific-writing/references/reading-while-writing.md)를 그대로 따른다. `brief.md`가 없거나 완료 조건을 못 채웠으면 쓰지 않고 structuring-scientific-prose로 돌려보낸다. `brief.md`에 결함이 있으면(근거와 어긋남, 사실 누락) 그 항목만 돌려보내고, 영향받지 않는 문장은 계속 쓴다.
 
+C2절(차가운 독자)로 넘기기 전에 `python -I -X utf8 <scientific-writing 스킬 폴더>/scripts/check_draft.py <초안.txt> I|D --corpus <manifest.csv> --root <프로젝트>`를 돌리고, 출력(문장 길이, 문단 문장 수, 세부 표지 비율)과 처리(고침 / 유지와 brief의 이유)를 `draft.md` C절에 적는다.
+
 `brief.md`의 정보 선택과 배치를 다시 하지 않는다. 보충자료로 배정된 세부를 본문에 되살리지 않는다. 저자 결정을 새로 만들지 않는다. 아래 규칙은 가안이 `brief.md`를 올바르게 실현했는지 확인하는 기준이다.
 
 ## Build the chain
 
-Start from the brief's reader knowledge and unresolved question. Keep the supplied population, method, conditions and inferential limits attached to each claim. If a bridge or source is missing, return that item to structuring-scientific-prose; do not fill it with a fluent unverified connection.
+Start from the brief's reader knowledge and unresolved question. Attach a population, comparator, method, condition or inferential limit to a claim only when dropping it would make the claim false or change the conclusion the chain draws from it; describe a prior study at the level of detail the brief's "선행 연구 묘사 세부" table allows, and leave out detail types whose default there is omission unless the brief gives a reason. Accurate detail is not by itself a reason to include it. If a bridge or source is missing, return that item to structuring-scientific-prose; do not fill it with a fluent unverified connection.
 
 Realize the supplied dependencies in prose: what one finding establishes, what remains open, and what the next finding adds. Reorder within that meaning only; return a proposed change of argument or ownership to the brief. Similar findings in different populations may motivate a question without proving that the effect generalizes. If the bridge needs evidence that is missing, mark it unresolved rather than writing a smooth transition.
 
@@ -53,3 +55,4 @@ Read sentence by sentence: what does this add, what earlier proposition licenses
 - [ ] 연구 사이의 관계(확장, 극복, 일반화)에 근거가 있다. 근거가 없으면 사실끼리의 대조로 바꿨다.
 - [ ] 동사의 강도가 설계와 검정을 넘지 않는다. Discussion이 Results보다 강한 동사를 쓰지 않는다.
 - [ ] 사슬에 필요한데 근거가 없는 다리는 미확인으로 F절에 남겼다.
+- [ ] 선행 연구를 묘사한 문장의 세부(표본 조건, 비교군, 분석 방법 이름, 통계 단서, 수치)가 brief의 "선행 연구 묘사 세부" 기본값을 따른다. 기본값이 생략인 세부는 brief에 이유가 있는 곳에만 있다. `check_draft.py`의 세부 표지 비율을 C절에 적었다.

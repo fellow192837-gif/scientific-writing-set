@@ -48,7 +48,9 @@ For every sentence, check each of these against the evidence itself (the code, c
 
 A detail assigned to the supplement may be omitted from the text, but a name or list that the text does give must match what was executed. When you suggest a fix, prefer a name that does not claim a composition (e.g. "24 head-motion terms") over enumerating the composition in the main text.
 
-Write a table to [check/accuracy-<회차>.md의 절대 경로] with one row per checked item: sentence number | phrase or citation (verbatim) | what was executed (file:line or saved value) or what the source says (page, quote) | verdict (accurate / inaccurate / citation does not support / source not checked / omits something a reader needs) | what a reader would reconstruct instead. Also list any place where the fact store or a brief itself disagrees with the evidence. Do not modify or delete any other file.
+Use "omission makes it wrong" only when the sentence, as written, states something false or leads the reader to a different conclusion because a qualifier is missing (e.g. it reports an uncorrected result as a finding without saying so, or states a group difference that held only in a subgroup). A detail that is accurate but whose absence leaves the sentence true is not an omission. Conversely, when a sentence describing a prior study carries an accurate detail (sample condition, comparator, analysis method, statistical caveat, number) that the claim does not need at this place — the sentence stays true and the conclusion stays the same without it — mark it "accurate but unneeded here"; if the brief's "선행 연구 묘사 세부" table defaults that detail type to omission, say so.
+
+Write a table to [check/accuracy-<회차>.md의 절대 경로] with one row per checked item: sentence number | phrase or citation (verbatim) | what was executed (file:line or saved value) or what the source says (page, quote) | verdict (accurate / inaccurate / citation does not support / source not checked / omission makes it wrong / accurate but unneeded here) | what a reader would reconstruct instead. Also list any place where the fact store or a brief itself disagrees with the evidence. Do not modify or delete any other file.
 ```
 
 ## 받은 보고를 나누기 (draft.md C3절)
@@ -58,7 +60,8 @@ Write a table to [check/accuracy-<회차>.md의 절대 경로] with one row per 
 
 - **부정확:** 고친다. 고친 S번호를 "처리"에 적고 B절을 다시 만든다.
 - **인용이 뒷받침하지 않음:** 그 절차를 실제로 기술한 문헌으로 인용을 바꾸거나(원문 쪽 확인 뒤), 그런 문헌이 없으면 인용을 빼고 실행 근거(소프트웨어·설정)로 서술한다. 고친 S번호를 적는다.
-- **필요한 것을 빠뜨림:** 저자 결정과 정보 배치 안에서 넣을 수 있으면 넣는다. 넣으려면 배치를 바꿔야 하면 F절에 옮긴다.
+- **빠져서 틀림:** 빠진 한정 때문에 문장이 틀리거나 결론이 달라지는 경우만이다. 저자 결정과 정보 배치 안에서 넣을 수 있으면 넣는다. 넣으려면 배치를 바꿔야 하면 F절에 옮긴다. 한정을 더하는 대신 주장을 좁히거나 문장을 빼서 맞출 수 있으면 그쪽을 먼저 본다. "더 정확해진다"는 이유로 판정을 바꾸지 않는다.
+- **정확하지만 여기 필요 없음:** 사실은 맞지만 그 자리의 주장에 필요 없는 세부다. brief의 "선행 연구 묘사 세부" 기본값이 생략이면 뺀다. brief에 그 세부를 넣는 이유가 적혀 있으면 두고, 그 이유를 "처리"에 적는다. 뺀 문장도 고친 문장이므로 다음 회차에 들어간다.
 - **저장본·brief가 근거와 다름:** 근거를 따른다. 해당 행을 F절에 적고, 저장본 수정은 사용자 승인 뒤에 한다.
 - **원전 미확인:** 위 "인용 원전이 프로젝트에 없을 때"의 4를 따른다.
 
@@ -69,7 +72,7 @@ Write a table to [check/accuracy-<회차>.md의 절대 경로] with one row per 
 - **다음 회차:** 이번 회차에서 고친 문장만 `check/text.md`로 다시 만들어 **새 에이전트**에게 같은 지시문을 보낸다(`check/accuracy-<다음 회차>.md`). 앞 회차의 보고는 주지 않는다. 고친 문장이 앞뒤 문장에 기대면 그 문장도 함께 넣고, 검토 대상 S번호를 지시문에 밝힌다.
 - **차가운 독자로 되돌림:** 이번 회차에서 고친 문장이 있는 문단은 차가운 독자에게도 다시 읽힌다([차가운 독자](cold-reader.md)의 "고친 뒤 다시 읽히기"). 수치 하나를 바꾼 고침도 같다.
 - **어디서 온 고침이든 같다:** 차가운 독자 지적으로 고친 문장, 사용자가 선택 지점에서 고른 판, 전달 뒤 사용자가 준 수정점을 적용한 문장, 지도자·공저자가 고친 문장도 모두 이 검토를 거친다.
-- **수렴 (멈추는 조건):** 새 회차 보고에 고칠 행(부정확, 인용이 뒷받침하지 않음, 빠뜨림)이 없으면 멈춘다. 앞 회차에서 이미 근거로 판정한 같은 지적(같은 S, 같은 구, 같은 이유)이 되풀이될 뿐이면 새 지적이 아니다. C3절 표의 "처리"에 앞 회차의 판정과 근거를 가리키고 멈춘다.
+- **수렴 (멈추는 조건):** 새 회차 보고에 고칠 행(부정확, 인용이 뒷받침하지 않음, 빠져서 틀림, 기본값이 생략인 세부의 "여기 필요 없음")이 없으면 멈춘다. 앞 회차에서 이미 근거로 판정한 같은 지적(같은 S, 같은 구, 같은 이유)이 되풀이될 뿐이면 새 지적이 아니다. C3절 표의 "처리"에 앞 회차의 판정과 근거를 가리키고 멈춘다.
 - **엇갈림:** 같은 문장을 두 회차 이어 고쳤는데 고칠 때마다 새 부정확이 생기면, 더 돌지 않고 그 문장의 판들을 선택 지점 절에 올려 사용자에게 묻는다.
 
 ## 지도자·공저자의 수정을 받았을 때

@@ -34,4 +34,4 @@
 
 고친 뒤 `plugin.json`의 `version`을 올리고 푸시한다. 판이 바뀌지 않으면 설치한 사람에게 새 커밋이 가지 않는다. 받는 쪽은 `/plugin marketplace update fellow192837-plugins`로 갱신한다.
 
-이전 판과 시험 기록은 `agents-claude` 저장소의 `skills/scientific-writing-set/`에 있다(2026-11-02까지의 원본).
+이전 판과 시험 기록은 `agents-claude` 저장소의 `skills/scientific-writing-set/`에 있다(2026-11-02까지의 원본). 판마다 바뀐 것은 [CHANGELOG.md](CHANGELOG.md)에 적는다.
