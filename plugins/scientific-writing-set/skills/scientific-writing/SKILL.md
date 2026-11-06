@@ -60,6 +60,7 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 다음 중 하나라도 해당하면 멈추고 빠진 단계로 돌아간다.
 
 - `brief.md` 없이 가안 문장을 쓰기 시작했다.
+- `brief.md`(지정 원문 분석 포함) 없이 지도 검토를 돌리려 한다.
 - 절의 `section-map.md` 없이 문단 `brief.md`를 만들기 시작했다.
 - 저장본의 SHA-256이나 근거 파일 기록을 확인하지 않고 행을 옮겼다.
 - 원문 대신 요약 노트나 이전 비교 노트를 근거로 연결 관찰을 적었다.
