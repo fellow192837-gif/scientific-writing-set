@@ -13,7 +13,7 @@ description: Writes argument prose from a completed brief.md that links verified
 
 입력은 완료 조건을 충족한 작업 폴더의 `brief.md`다. 산출물은 같은 폴더의 `draft.md`이며, 형식과 완료 조건은 [독자로 읽으며 쓰기](../scientific-writing/references/reading-while-writing.md)를 그대로 따른다. `brief.md`가 없거나 완료 조건을 못 채웠으면 쓰지 않고 structuring-scientific-prose로 돌려보낸다. `brief.md`에 결함이 있으면(근거와 어긋남, 사실 누락) 그 항목만 돌려보내고, 영향받지 않는 문장은 계속 쓴다.
 
-C2절(차가운 독자)로 넘기기 전에 `python -I -X utf8 <scientific-writing 스킬 폴더>/scripts/check_draft.py <초안.txt> I|D --corpus <manifest.csv> --root <프로젝트>`를 돌리고, 출력(문장 길이, 문단 문장 수, 세부 표지 비율)과 처리(고침 / 유지와 brief의 이유)를 `draft.md` C절에 적는다.
+C1절(지도 검토)로 넘기기 전에 `python -I -X utf8 <scientific-writing 스킬 폴더>/scripts/check_draft.py <초안.txt> I|D --corpus <manifest.csv> --root <프로젝트>`를 돌리고, 출력(문장 길이, 문단 문장 수, 세부 표지 비율)과 처리(고침 / 유지와 brief의 이유)를 `draft.md` C절에 적는다. 지도 검토에 그 출력을 넘긴다.
 
 `brief.md`의 정보 선택과 배치를 다시 하지 않는다. 보충자료로 배정된 세부를 본문에 되살리지 않는다. 저자 결정을 새로 만들지 않는다. 아래 규칙은 가안이 `brief.md`를 올바르게 실현했는지 확인하는 기준이다.
 
