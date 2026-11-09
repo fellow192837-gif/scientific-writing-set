@@ -1,6 +1,6 @@
 ---
 name: scientific-writing
-description: Coordinates the drafting of scientific manuscript text one unit at a time: sets up the work folder, runs section map, paragraph brief, draft, cold-reader and accuracy checks, and delivers a draft whose every sentence traces to evidence. Use when drafting, revising, or reviewing scientific manuscript text — Methods, Results, Introduction, Discussion, abstracts, figure or table text — especially when the text must match the writing of reference or lab papers.
+description: Coordinates the drafting of scientific manuscript text one unit at a time: fixes the paper frame and what to report once per manuscript, sets up the work folder, runs section map, paragraph brief, draft, cold-reader and accuracy checks, and delivers a draft whose every sentence traces to evidence. Use when drafting, revising, or reviewing scientific manuscript text — Methods, Results, Introduction, Discussion, abstracts, figure or table text — especially when the text must match the writing of reference or lab papers.
 ---
 
 # Scientific Writing
@@ -15,10 +15,12 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 
 | 파일 | 만드는 단계 | 형식 |
 |---|---|---|
-| `section-map.md` | 0단계 (절마다 한 번) | [절 지도 형식](../structuring-scientific-prose/references/section-map-template.md) |
+| `paper-frame.md` (원고 폴더) | 0a단계 (원고마다 한 번) | [논문 틀 형식](../structuring-scientific-prose/references/paper-frame-template.md) |
+| `section-map.md` | 0b단계 (절마다 한 번) | [절 지도 형식](../structuring-scientific-prose/references/section-map-template.md) |
 | `brief.md` | 1–2단계 | [brief 형식](../structuring-scientific-prose/references/brief-template.md) |
 | `draft.md` | 3단계 | [draft 형식](references/reading-while-writing.md) |
 | `review/paragraph-<회차>.md`, `sentence-<회차>.md`, `word-<회차>.md` | 3단계 C1절에서, 서술과 자동 검사를 마친 직후, 차가운 독자 전에 문단 → 문장 → 단어 차례로 읽는다. 차가운 독자가 수렴하지 않으면 걸린 종류에 맞는 수준을 다시 | [지도 검토](references/supervisor-review.md) |
+| `message-test/` | 3b단계에서, 원고 전체(서론–고찰)가 있을 때 | [차가운 독자](references/cold-reader.md)의 "메시지 재구성 시험" |
 | `cold-read/` | 3단계 C2절에서, 지도 검토를 반영한 직후 읽는다 | [차가운 독자](references/cold-reader.md) |
 | `check/accuracy-<회차>.md` | 3단계 C3절에서, 차가운 독자 지적을 고친 직후 읽는다 | [정확성 검토](references/accuracy-review.md) |
 
@@ -32,10 +34,12 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 
 | 단계 | 담당 | 끝나면 있어야 하는 것 | 다음 단계로 가는 조건 |
 |---|---|---|---|
-| 0 절 지도 | structuring-scientific-prose | `section-map.md` 0–6절 | 대상이 절 전체이거나 대상 문단의 절에 `section-map.md`가 없을 때 수행한다. 그 형식의 완료 조건을 모두 충족한다. 사용자가 절 지도만 요청했으면 4단계로 가서 지도를 전달한다 |
+| 0a 논문 틀 | structuring-scientific-prose | `paper-frame.md` 0–6절: 말뭉치 틀, 쓸 것과 뺄 것, 칸, 배정 | 원고 폴더에 `paper-frame.md`가 없거나 저자가 틀·판정을 바꿨을 때 수행한다. 그 형식의 완료 조건을 모두 충족한다. 2절의 "미정" 항목은 저자에게 묻고, 답을 기다리는 동안 그 항목은 쓰지 않는다 |
+| 0b 절 지도 | structuring-scientific-prose | `section-map.md` 0–6절 | `paper-frame.md`가 있고, 대상이 절 전체이거나 대상 문단의 절에 `section-map.md`가 없을 때 수행한다. 그 형식의 완료 조건을 모두 충족한다. 사용자가 절 지도만 요청했으면 4단계로 가서 지도를 전달한다 |
 | 1 범위 | 이 스킬 | `brief.md`의 0절: 대상 문단 원문, 앞뒤 문단, 저자 결정 원문, **지정 원문 목록** | 지정 원문 목록을 사용자가 정했거나 승인했다 |
 | 2 분석 | structuring-scientific-prose | `brief.md` 1–7절 | 그 스킬의 완료 조건을 모두 충족한다 |
 | 3 서술 | writing-methods-sections / writing-results-sections / chaining-evidence, 검토 에이전트 다섯 | `draft.md` A–F절 (C1 지도 검토 문단·문장·단어 → C2 차가운 독자 → C3 정확성 검토) | 그 스킬의 완료 조건과 [draft 형식](references/reading-while-writing.md)의 공통 완료 조건을 모두 충족한다 |
+| 3b 메시지 시험 (원고 전체가 있을 때) | 이 스킬, `scientific-writing-set:cold-reader` (메시지 재구성 모드, 새로 띄움) | `message-test/compare-<회차>.md` | 서론부터 고찰까지 쓴 판이 있을 때, 그리고 그 뒤 절 단위 고침마다 수행한다. [차가운 독자](references/cold-reader.md)의 "메시지 재구성 시험"이 멈추는 조건을 충족한다 |
 | 4 전달 | 이 스킬 | 사용자에게 보낸 깨끗한 가안, 선택 지점, 걸린 곳 목록, 미확인 목록 | — |
 
 **지정 원문 목록:** 사용자가 이 단위의 비교 문헌과 절을 지정했으면 그대로 쓴다. 지정이 없으면 후보(논문, 절, 쪽, 고른 이유)를 0절에 적고 사용자에게 확인받는다. 사용자가 확인 없이 진행하라고 했으면, 0절에 그 사실과 날짜를 적고 진행한다.
@@ -46,11 +50,11 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 
 | 요청 종류 | 예 | 할 일 | 이유 |
 |---|---|---|---|
-| 저자 결정 답변 | 질문에 대한 선택("표에만", "값으로 두자") | 결정을 원문 그대로 해당 `brief.md` 0절·6절과 사실 저장본에 적는다. 그 결정이 이미 쓴 문장이나 다른 문단에 걸리는지만 확인한다 | 원고 문장을 쓰는 일이 아니다. 결정을 잃지 않는 것과 파급을 놓치지 않는 것이 핵심이다 |
+| 저자 결정 답변 | 질문에 대한 선택("표에만", "값으로 두자") | 결정을 원문 그대로 해당 `brief.md` 0절·6절과 사실 저장본에 적는다. 쓸지 뺄지에 대한 답이면 `paper-frame.md` 2절의 그 행 판정과 4절 배정을 고치고, 본문으로 바뀌면 그 절의 절 지도 3·4절에 행과 문단 자리를 더한다. 그 결정이 이미 쓴 문장이나 다른 문단에 걸리는지만 확인한다 | 원고 문장을 쓰는 일이 아니다. 결정을 잃지 않는 것과 파급을 놓치지 않는 것이 핵심이다 |
 | 지정 문구의 국소 교정 | 사용자가 바꿀 단어나 구를 정확히 지정 | 3단계만 하고 `draft.md`에는 D절(의미 대조)을 쓴 뒤, 바뀐 문장은 C3절(정확성 검토), 그 문단은 C2절(차가운 독자)을 거친다 | 바뀌는 것은 그 구뿐이지만, 고친 구가 수치·범위를 틀리거나 앞뒤 연결을 끊는 일은 적용한 쪽이 스스로 보지 못한다 |
 | 이미 쓴 원고와 이어진 변경 | 원고에 넣은 문단의 기준을 빼거나 더함 | 관련 원고 문단, 사실 저장본, 다른 절의 `brief.md`를 먼저 훑는다. `brief.md` 7절의 근거가 그대로면 2단계를 재사용하고, 바뀐 문장만 다시 쓴다. 바뀐 문장은 C3절, 그 문단은 C2절을 거친다 | 한 곳을 바꾸면 Methods와 Results, 정의와 값이 서로 어긋나기 쉽다 |
-| 역할이 정해진 문단 하나 | 사용자가 문단의 역할과 앞뒤 문단을 정해 줌 | 0단계(절 지도)를 건너뛰고, 그 지정을 `brief.md` 0절에 원문 그대로 적는다 | 절 지도가 정할 것을 사용자가 이미 정했다 |
-| 새 단위 | 새 절·문단을 쓰거나 다시 씀 | 0–4단계를 모두 한다 | 근거 추적과 원문 연결 관찰이 없으면 가안을 판정할 수 없다 |
+| 역할이 정해진 문단 하나 | 사용자가 문단의 역할과 앞뒤 문단을 정해 줌 | 0b단계(절 지도)를 건너뛰고(그 문단의 사실이 논문 틀에서 본문 판정인지는 확인한다), 그 지정을 `brief.md` 0절에 원문 그대로 적는다 | 절 지도가 정할 것을 사용자가 이미 정했다 |
+| 새 단위 | 새 절·문단을 쓰거나 다시 씀 | 0a–4단계를 모두 한다. `paper-frame.md`가 있으면 0a는 재사용한다 | 근거 추적과 원문 연결 관찰이 없으면 가안을 판정할 수 없다 |
 | 원고 밖 질문 | 자료 조회, 코드 확인 | 이 스킬의 단계를 돌리지 않는다. 결과가 원고 사실에 닿으면 사실 저장본에 적는다 | 글쓰기 단계가 할 일이 없다 |
 
 애매하면 더 무거운 쪽으로 본다. 새 단위를 쓰는데 시간이나 세션 길이 때문에 단계를 빼지 않는다. 아끼는 길은 위 표의 재사용과 structuring-scientific-prose의 저장본이다.
@@ -61,6 +65,8 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 
 - `brief.md` 없이 가안 문장을 쓰기 시작했다.
 - `brief.md`(지정 원문 분석 포함) 없이 지도 검토를 돌리려 한다.
+- `paper-frame.md` 없이 절 지도를 만들기 시작했다.
+- 절 지도에서 논문 틀에 없는 소제목을 더하거나, 논문 틀이 보충·생략으로 판정한 항목을 본문 문단에 넣었다.
 - 절의 `section-map.md` 없이 문단 `brief.md`를 만들기 시작했다.
 - 저장본의 SHA-256이나 근거 파일 기록을 확인하지 않고 행을 옮겼다.
 - 원문 대신 요약 노트나 이전 비교 노트를 근거로 연결 관찰을 적었다.
@@ -71,6 +77,8 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 
 | 떠오르는 생각 | 실제 |
 |---|---|
+| "우리가 한 일이니 설명해야 한다" | 논문은 한 일을 모두 설명하는 글이 아니다. 선례가 없는 내용은 저자 판정이나 추천을 거쳐야 본문에 들어간다. |
+| "내용이 많으니 소제목을 하나 더 두자" | 소제목은 말뭉치 틀이 정한다. 내용이 많으면 칸 안에서 줄이거나 보충으로 보낸다. |
 | "스킬이 모든 논문을 다 읽지 말라고 했다" | 읽을 범위는 지정 원문 목록이 정한다. 목록에 있는 문단은 전부, 문장마다 분석한다. |
 | "명세는 머릿속에 있다" | 파일이 없으면 명세도 없다. 서술 단계도 사용자도 확인할 수 없다. |
 | "토큰을 아껴야 한다" | 먼저 요청 종류를 가른다. 새 단위라면 아끼는 길은 재사용과 저장본이지 단계를 빼는 것이 아니다. |

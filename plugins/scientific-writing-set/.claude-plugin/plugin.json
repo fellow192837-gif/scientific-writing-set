@@ -1,6 +1,6 @@
 {
   "name": "scientific-writing-set",
-  "version": "0.1.9",
+  "version": "0.2.0",
   "description": "과학 논문 원고를 단위마다 절 지도, brief, 서술, 차가운 독자, 정확성 검토 순서로 쓰는 스킬 세트",
   "author": {
     "name": "Yongju Jang"

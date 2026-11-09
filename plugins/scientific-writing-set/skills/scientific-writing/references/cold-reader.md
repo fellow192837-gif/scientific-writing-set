@@ -55,6 +55,32 @@ Write your notes to [cold-read/read-<회차>.md의 절대 경로]. Do not modify
 - **지도 검토로 되돌림:** 세 회차 이어 새 "고침"이 나오면, 다음 회차 전에 그 세 회차에서 가장 많이 걸린 종류에 맞는 지도 검토 수준(연결·중복 → 문단, 호흡 → 문장, 어휘·군더더기 → 단어)을 다시 돌려 남은 지적 가운데 다시 돌 가치가 있는 것과 둘 것을 가린다([지도 검토](supervisor-review.md)의 "언제 돌리나").
 - **엇갈림:** 같은 곳을 두 회차 이어 고쳤는데 고칠 때마다 새로 걸리면, 더 돌지 않고 그 곳의 판들을 선택 지점 절에 올려 사용자에게 묻는다.
 
+## 메시지 재구성 시험 (원고 전체가 있을 때)
+
+핵심 메시지(`paper-frame.md` 0-1절)는 원고에 문장으로 쓰지 않으므로, 독자가 근거와 결과를 따라가 스스로 닿는지를 따로 시험한다. 서론부터 고찰까지(초록이 있으면 초록 포함) 쓴 판이 생기면, 그리고 그 뒤 절 단위 고침이 들어갈 때마다 한 번 돌린다.
+
+- 파일: 원고 폴더 옆 작업 폴더의 `message-test/text.md`. 제목과 본문만 둔다. 핵심 메시지, 논문 틀, 작업 메모는 주지 않는다.
+- **새 에이전트**(`scientific-writing-set:cold-reader`, 메시지 재구성 모드)에게 아래를 보낸다. 대괄호만 채운다.
+
+```text
+You are a reader of [학술지 분야]. You have never seen this study. Read [message-test/text.md의 절대 경로] once, start to finish. Do not open any other file.
+
+Then write, without rereading: (1) in at most two sentences, what this paper leads you to conclude; (2) for each section, one line on what it contributed to that conclusion (or "nothing I could use"); (3) any sentence that told you the conclusion outright instead of letting you reach it, quoted with its location; (4) any point where you concluded more than the evidence shown supported, and why.
+
+Write to [message-test/read-<회차>.md의 절대 경로]. Do not modify or delete any other file.
+```
+
+받은 보고를 0-1절과 맞대 `message-test/compare-<회차>.md`에 적는다.
+
+| 고리 | 0-1절의 주장 조각 | 독자가 그 절에서 얻은 것 | 판정 (닿음 / 약함 / 없음 / 넘침) | 처리 |
+|---|---|---|---|---|
+
+- **닿음:** 독자의 (1)·(2)가 그 고리를 담았다.
+- **약함·없음:** 그 절이 고리를 보여 주지 못했다. 근거가 본문에 있는지, 표·그림으로만 갔는지, 다른 내용에 묻혔는지 본다. 고치는 일은 자리(문장·표·그림)와 순서, 그 절의 절 지도 안에서 한다. 논문 틀 2절의 판정(보충·생략)은 바꾸지 않는다. 보충·생략 항목을 본문으로 올려야 고리가 선다면 저자 질문으로 올린다. 메시지 문장을 더해서 고치지 않는다.
+- **넘침:** 독자가 근거보다 센 결론을 냈거나 (3)에서 선언 문장을 짚었다. 그 문장을 근거가 허락하는 세기로 고치거나 뺀다.
+- 고친 문장과 문단은 정확성 검토와 차가운 독자를 다시 거친다. 시험은 고친 판으로 새 에이전트에게 다시 돌린다. 모든 고리가 "닿음"이고 넘침이 없으면 멈춘다. 같은 고리가 두 회차 이어 약함·없음·넘침이면 더 돌지 않고 저자에게 묻는다(메시지를 줄일지, 근거를 본문으로 올릴지, 세기를 낮출지). 절 단위 고침 뒤에 다시 돌릴 때도 이 회차 수를 이어서 센다.
+- 얼마나 은근하게 드러나는지의 최종 판정은 저자가 한다. 이 시험은 판정의 재료다.
+
 ## 새 에이전트를 띄울 수 없는 환경
 
 멈추고 사용자에게 알린다. 작성자가 대신 차가운 독자 역할을 하지 않는다.

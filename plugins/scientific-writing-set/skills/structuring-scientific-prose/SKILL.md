@@ -1,6 +1,6 @@
 ---
 name: structuring-scientific-prose
-description: Selects and orders the content of a manuscript unit and records how reference or lab papers connect their words, sentences and paragraphs, producing section-map.md and brief.md without writing finished prose. Use when selecting and arranging the content of a scientific manuscript unit, or analyzing how reference or lab papers connect their words, sentences, and paragraphs, before the unit is drafted.
+description: Fixes a manuscript's frame from the field's papers, decides what of the study's work enters the paper, then selects and orders the content of a manuscript unit and records how reference or lab papers connect their words, sentences and paragraphs, producing paper-frame.md, section-map.md and brief.md without writing finished prose. Use when deciding a manuscript's sections and subheadings or what to report and omit, when selecting and arranging the content of a scientific manuscript unit, or analyzing how reference or lab papers connect their words, sentences, and paragraphs, before the unit is drafted.
 ---
 
 # Structuring Scientific Prose
@@ -9,7 +9,9 @@ description: Selects and orders the content of a manuscript unit and records how
 
 원문을 직접 보지 않은 서술 담당이 **`brief.md` 하나만으로** 대상 단위를 쓸 수 있게 한다. `brief.md`에는 세 가지가 들어 있어야 한다. 그 단위에 무엇을 어떤 순서로 쓸지, 각 사실의 근거가 어디인지, 지정 원문의 문장들이 서로 어떻게 이어지는지.
 
-절 전체를 다룰 때는 그 앞에 `section-map.md`로 소제목과 문단을 정한다. 그래야 문단 하나하나의 `brief.md`가 절 안에서 맡을 일과 앞뒤 문단을 알고 시작한다.
+그 앞에 두 층이 있다. 원고마다 한 번 `paper-frame.md`로 큰 틀(절과 소제목), 쓸 것과 뺄 것, 소제목마다의 칸을 정한다. 절 전체를 다룰 때는 그다음 `section-map.md`로 그 틀 안의 문단을 정한다. 그래야 문단 하나하나의 `brief.md`가 절 안에서 맡을 일과 앞뒤 문단을 알고 시작한다.
+
+순서는 틀 → 내용이다. 분야 논문의 틀은 이미 정해져 있다. 우리 내용으로 소제목과 꼭지를 새로 가르지 않고, 내용이 그 틀의 어느 칸에 들어갈지(또는 들어가지 않을지)를 따진다. 논문은 우리가 한 일을 모두 설명하는 글이 아니다.
 
 완성 문장은 쓰지 않는다. 저자의 논지·용어·결정은 그대로 옮기고, 새 이유나 가설로 빈칸을 채우지 않는다.
 
@@ -17,10 +19,11 @@ description: Selects and orders the content of a manuscript unit and records how
 
 | 파일 | 언제 | 형식 |
 |---|---|---|
+| `paper-frame.md` | 원고마다 한 번. 원고 폴더에 없으면 절 지도보다 먼저 만든다 | [논문 틀 형식](references/paper-frame-template.md) |
 | `section-map.md` | 대상이 절 전체이거나, 대상 문단이 속한 절에 `section-map.md`가 아직 없을 때 | [절 지도 형식](references/section-map-template.md) |
 | `brief.md` | 문단 하나를 쓸 때마다 | [brief 형식](references/brief-template.md) |
 
-두 형식 모두 절 이름과 표의 열을 바꾸지 않는다. `section-map.md`는 절의 작업 폴더에 한 번 만들고, 문단마다 만드는 `brief.md`가 그것을 입력으로 쓴다.
+세 형식 모두 절 이름과 표의 열을 바꾸지 않는다. `paper-frame.md`는 원고 폴더에 한 번 만들고 모든 절 지도가 입력으로 쓴다. `section-map.md`는 절의 작업 폴더에 한 번 만들고, 문단마다 만드는 `brief.md`가 그것을 입력으로 쓴다.
 
 ## 저장본
 
@@ -37,13 +40,31 @@ description: Selects and orders the content of a manuscript unit and records how
 - 저장본의 한 행이 틀리면 그 행을 쓰는 모든 작업에 퍼진다. 사실 근거 저장본에 행을 더할 때, 대응·선택·계산 규칙은 무엇을 최대화·최소화·평균하는지까지 "내용"에 적고 그 식이 보이는 줄을 인용한다.
 - 저장본이 원문과 다르다고 보이면 원문을 따르고, 저장본의 그 행을 고친 뒤 고친 내용을 산출물에 적는다.
 
+## 논문 틀을 만들 때
+
+1. **0절:** 원고와 대상 절, 틀 말뭉치(사용자가 정한 말뭉치에서 고르고 목록을 확인받는다), 사실 근거 저장본, 저널 규정(저자 안내를 열어 확인하고 URL·날짜를 적는다), 저자 결정을 적는다.
+   **0-1절 메시지 사슬:** 핵심 메시지는 저자에게서 받는다. 저자 결정에 없으면 저자에게 묻고, 답을 받을 때까지 0-1절을 "미확인"으로 두며 2절의 고리 칸과 고리에 기댄 추천을 보류한다(선례·저자 결정 판정은 진행한다). 물을 때 후보를 보이려면 저자가 이미 쓴 글(보고, 초록, 발표)의 원문 인용이나 결과 값만 재료로 쓰고 "후보 (저자 승인 전)"로 표시한다. 승인 전 후보는 어떤 판정의 근거도 되지 않는다. 메시지를 고리로 쪼개 고리마다 맡는 절, 보여 주는 근거, 근거가 허락하는 세기를 적는다. 이 메시지는 원고에 문장으로 쓰지 않는다. 절마다 근거와 결과가 겹쳐 쌓여 독자가 스스로 닿게 한다.
+2. **1절 틀:** `../scientific-writing/scripts/corpus_headings.py --corpus <manifest.csv> --section <절> --tally`로 말뭉치 논문마다 절·소제목 순서를 뽑아 옮긴다. 여러 편에 공통인 소제목으로 우리 틀을 확정한다. 우리 내용이 많다는 이유로 소제목을 더 가르지 않는다. 말뭉치에 없는 소제목은 우리 설계에만 있는 단계일 때만 두고, 그 까닭과 저자 결정을 적는다. 현재 원고의 소제목은 출발점이 아니라 대조 대상이다.
+3. **2절 쓸 것과 뺄 것:** 우리가 한 일을 사실 근거 저장본·분석 출력·저자 결정에서 모아 하나씩 행으로 둔다. 분석 경위와 중간 판도 행으로 둔다. 행마다 틀 말뭉치에서 같은 종류의 내용을 보고한 논문을 찾는다(말뭉치 추출본 검색; 검색어를 적는다). "같은 종류"는 같은 절 본문에서 같은 일을 하는 문장이다(예: 변수 변환과 그 이유, 모형에 넣은 참가자 규칙). 낱말이 겹치는 것만으로는 선례가 아니다. 선례로 든 문장의 ID를 적는다. 판정은 이 순서다.
+   1. 선례가 있으면 저자 판정 전에 **본문 (선례)**로 넣는다. 말뭉치가 보충에만 두면 **보충 (선례)**다. 본문과 보충에 나뉘면 편수가 많은 쪽을 따른다. 선례가 한 편뿐이면 "본문 (선례 1편)"으로 넣고 5절에 확인 질문을 둔다.
+   2. 선례가 없으면 저자 결정을 따른다.
+   3. 저자 결정이 없으면 "미정 → 추천"으로 두고 5절 질문에 올린다. 추천 기준은 "논문을 이해하는 데 꼭 필요한 최종 분석·최종 판단·결과인가"와 "0-1절의 어느 고리를 받치는가"다. 분석 경위, 중간 판, 확인용 분석, 바꾸기 전 설정은 생략을 추천한다.
+   저자가 선례 있는 내용을 빼라고 했으면 저자 결정이 이긴다. 생략할 항목이 본문 값(예: 같은 보정 묶음의 q)에 들어가 있으면, 생략하고도 그 값이 재현되는지 확인하고 아니면 저자 질문으로 올린다.
+4. **3절 칸:** 우리 틀의 소제목마다 말뭉치가 거기에 담는 내용 종류를 적는다. 말뭉치 문단을 근거로 단다.
+5. **4절 배정과 그림·표:** 2절에서 본문인 항목을 칸에 넣고, 문장·표·그림 중 자리를 정한다. 개별 값이 여럿인 결과는 표·그림으로 보내고 본문 문장은 고리에 필요한 결과만 쓴다. "미정" 항목은 추천이 본문일 때 들어갈 칸에 "미정"으로 잠정 배정한다. 칸이 없을 때, 선례 항목은 선례 논문의 소제목·문단을 근거로 3절의 그 칸을 넓힌다. 선례가 없는 항목만 2절로 돌아가 다시 판정한다(한 번만; 그래도 본문이면 5절 질문).
+6. **5–6절:** 저자 질문(추천과 근거 포함), 근거 상태 기록을 적는다.
+
+완료 조건은 [논문 틀 형식](references/paper-frame-template.md) 끝에 있다. 틀과 판정은 절 지도마다 다시 하지 않는다. 저자가 판정을 바꾸면 `paper-frame.md` 2절의 그 행과 4절 배정을 고친다. 본문으로 바뀐 항목은 그 절의 절 지도 3·4절에 행과 문단 자리를 더하고, 보충·생략으로 바뀐 항목은 절 지도·brief·원고 문장에서 뺀다.
+
 ## 절 지도를 만들 때
 
-1. **0절:** 대상 절의 현재 원고, 앞선 글이 만든 합의, 이 절에 기대는 뒤의 글(Results·표·보충), 저자 결정, 지정 원문 목록을 적는다.
+절 지도는 `paper-frame.md` 안에서 일한다. 소제목은 논문 틀 1절의 우리 틀을 그대로 쓰고, 다룰 사실은 논문 틀 4절에서 이 절에 배정된 항목이다. 절 지도에서 소제목을 더하거나 가르거나, 논문 틀이 보충·생략으로 판정한 항목을 본문에 되살리지 않는다. 그래야 할 까닭이 보이면 논문 틀 5절 질문으로 올린다.
+
+1. **0절:** `paper-frame.md` 경로, 대상 절의 현재 원고, 앞선 글이 만든 합의, 이 절에 기대는 뒤의 글(Results·표·보충), 저자 결정, 지정 원문 목록을 적는다.
 2. **1절:** 원문 문단 분석 저장본이 조건에 맞으면 그 행을 옮긴다. 아니면 지정 원문의 해당 절을 문단 단위로 처음부터 끝까지 읽는다. 문단마다 한 행을 둔다. 문장 하나하나는 분석하지 않는다. 이 단계에서 보는 것은 문단이 맡은 일, 여는 것과 닫는 것, 거기서 문단을 나눈 까닭이다.
-3. **2절:** 소제목당 문단 수와 문단당 문장 수를 원문과 우리 계획에서 센다. 차이가 우리 연구의 내용 때문이 아니면 계획을 고친다.
-4. **3절:** 절에 필요한 사실마다 한 행을 둔다. 사실 근거 저장본에 있고 조건에 맞는 사실은 그 근거와 인용을 옮긴다. 나머지는 실행 코드·설정·저장 출력·저자 결정에서 근거를 찾고 저장본에도 더한다. 같은 행에서 현재 원고의 문구를 근거와 맞대어 본다.
-5. **4절:** 우리 문단을 순서대로 정한다. 문단마다 독자에게 하는 일, 받는 것과 넘기는 것, 사실의 순서, 적용할 원문 문단을 적는다. 현재 원고의 문단 구성은 출발점일 뿐이다. 바꾸든 유지하든 그 근거를 적는다.
+3. **2절:** 소제목당 문단 수와 문단당 문장 수를 원문과 우리 계획에서 센다. 차이는 논문 틀의 칸 안에서 줄여 맞춘다. 우리 내용의 양은 문단을 늘릴 까닭이 되지 않는다. 줄일 수 없으면 논문 틀 5절 질문으로 올린다.
+4. **3절:** 논문 틀 4절에서 이 절에 배정된 항목마다 한 행을 두고 항목ID를 함께 적는다. 항목 하나가 사실 여럿이면 행을 나눌 수 있다. 사실 근거 저장본에 있고 조건에 맞는 사실은 그 근거와 인용을 옮긴다. 나머지는 실행 코드·설정·저장 출력·저자 결정에서 근거를 찾고 저장본에도 더한다. 같은 행에서 현재 원고의 문구를 근거와 맞대어 본다.
+5. **4절:** 논문 틀의 소제목과 칸 안에서 우리 문단을 순서대로 정한다. 문단마다 독자에게 하는 일, 받는 것과 넘기는 것, 사실의 순서, 적용할 원문 문단을 적는다. 현재 원고의 문단 구성은 출발점일 뿐이다. 바꾸든 유지하든 그 근거를 적는다.
 6. **5–6절:** 미확인 항목과 저자 질문, 근거 상태 기록을 적는다.
 
 완료 조건은 [절 지도 형식](references/section-map-template.md) 끝에 있다.
@@ -77,6 +98,8 @@ description: Selects and orders the content of a manuscript unit and records how
 - [ ] 0절의 저자 결정이 원문 그대로이고 출처가 있다.
 
 ## 무엇을 본문에 쓸지 고를 때
+
+본문·보충·생략의 판정은 `paper-frame.md` 2절이 한다. 아래는 그 판정과 절 지도·brief의 "주된 위치"를 정할 때의 기준이다. brief에서 본문으로 두는 사실은 논문 틀에서 본문으로 판정된 항목에 속해야 한다.
 
 - 사실이 맞다는 이유만으로 본문에 넣지 않는다. 본문에는 연구 질문, 설계, 분석 입력, 결과의 이해와 판단에 필요한 정보를 둔다. 재현용 구현 세부는 보충자료를 주된 위치로 정할 수 있다.
 - 빼면 독자가 무엇을 오해하거나 어떤 비교를 놓치는지 2절의 "필수 한정" 칸에 적는다. 이 칸은 한정어를 늘리는 칸이 아니다. 빼도 주장이 틀리지 않고 결론이 같으면 "없음"이라고 적는다. 특히 서론·고찰에서 선행 연구의 표본·비교군·분석법·통계 단서는 위 "선행 연구 묘사 세부"의 기본값을 따른다.
