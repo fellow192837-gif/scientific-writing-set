@@ -2,6 +2,16 @@
 
 0.1.5까지는 커밋 메시지에 적었다(`git log`).
 
+## 다음 판에 넣을 것 (2026-11-20 작성, 판 번호 미정)
+
+nssi-hmm 원고 Results가 검토를 여러 회차 거치고도 Methods가 이미 말한 뜻을 되풀이하는 문장 둘과 구 하나를 그대로 갖고 있었다("We compared the six temporal measures between the NSSI and control groups", "We then examined whether …", ", indicating more frequent transitions between states"). 저자가 "Methods에 이미 전달된 의미가 있지는 않은지" 따로 물어서야 찾았다. 원인: 차가운 독자는 대상 절의 본문만 받는다. 부르는 쪽이 "Methods는 읽었다고 치라"고 말로만 알렸고, 독자는 앞 절의 실제 문장을 모르니 뜻이 겹치는지 알 수 없었다. 여섯 회차 가운데 한 번도 Methods와의 겹침으로 짚지 못했다.
+
+1. **차가운 독자에게 앞선 절을 읽힌다**(`cold-read/prior.md`, 있을 때만). 에이전트와 지시문은 앞 절을 먼저 읽고 대상 본문을 읽는다. 걸린 곳은 대상 본문에만 적는다.
+2. **중복의 뜻을 넓혔다.** 낱말이 달라도 뜻이 같으면 중복이다. 앞 절과 겹친 곳은 앞 절 문장을 인용하고, 문장 전체인지 구인지, 앞 절에 없던 것이 무엇인지(결과, 수치, 표·그림 인용, 또는 없음)를 적는다.
+3. **분류 "앞 절과 겹침"**(C2절). 남는 것이 없거나 표·그림 인용뿐인 문장은 빼고 인용을 옮긴다. 범위·분모를 정하는 구는 둔다. 말뭉치 모델 문단의 표 안내 문장 같은 장치는 근거를 적고 둔다. 뺀 것은 선택 지점 절에 남긴다.
+
+시험(2026-11-20, 새 에이전트, sonnet): 기준선 — 앞 절 본문 없이 돌린 여섯 회차는 Methods와의 겹침을 한 번도 짚지 못했다. 1차 — 앞 절 본문과 새 지시문을 주자 셋 중 둘("We then examined …" 문장 전체, "indicating more frequent transitions" 구)을 Methods 문장 인용과 함께 짚었고, 표 인용이 붙은 "We compared the six temporal measures … (Table 2)"는 놓쳤다. 지시문에 "앞 절이 이미 설명한 분석을 알리기만 하는 문장은 표·그림 인용이 붙어 있어도 중복"을 더했다. 2차 — 셋 모두 짚었다. 함께 짚은 것: 표 안내 첫 문장("… are summarized in Table 1", 남는 것 = 표 인용), 그림 안내 문장의 수식 구, "in either HC3 linear regression or partial Spearman correlation"(남는 것 = 두 방법 모두에서 없었다는 점). 이들은 분류 규칙 (2)·(3)으로 남길 수 있다. 대조 — 셋을 뺀 판에서는 집단 크기 구와 ISAS 영역 이름 구만 짚었다. 시험 자료: nssi-hmm `manuscript/writing-work/2026-11-14_results/cold-read/plugin-test/`.
+
 ## 0.2.1 (2026-11-15)
 
 nssi-hmm 원고 Methods 2.1–2.3이 brief와 검토를 다 거치고도 "서술 자체가 논문스럽지 않다"는 평을 받았다(2026-11-13). 원인은 지정 원문을 쓰는 방식이었다. 문장마다 그 사실을 담은 문장이 있는 논문을 따로 골라 이었더니, 문단 전체가 어느 논문과도 닮지 않았다. 표현 겹침을 피하려고 관용구를 비튼 것도 같은 원인이었다. 같은 연구실·목표 저널·같은 설계의 모델 논문 한 편을 정해 그 흐름대로 다시 쓰자 해결됐다.

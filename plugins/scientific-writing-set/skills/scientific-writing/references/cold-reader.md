@@ -8,6 +8,7 @@
 
 - 범위: 대상 문단이 속한 절의 첫 문단부터 대상 문단까지, 그리고 뒤 문단 전체.
 - 파일: 작업 폴더의 `cold-read/text.md`. 절 제목과 문단만 둔다. 정보ID, 주석, 표시, 작업 메모는 모두 뺀다.
+- 앞선 절: 원고에서 이 절보다 앞에 오는 절 가운데 이미 써 둔 것이 있으면(예: Results를 읽힐 때의 Methods) 그 본문을 `cold-read/prior.md`에 같은 방식으로 둔다. 독자는 앞 절을 읽고 온 사람이다. 앞 절 본문 없이 "Methods는 읽었다고 치라"고만 하면, 독자는 앞 절이 이미 말한 뜻을 다시 쓴 문장을 알아볼 수 없다. 앞 절이 아직 없으면 이 파일을 두지 않는다.
 
 ## 보내는 지시문
 
@@ -16,11 +17,13 @@
 ```text
 You are a reader of [학술지 분야, 예: a neuroimaging journal]. You know [분야의 일반 방법, 예: fMRI methods] in general, but you have never seen this study and you have no notes about it.
 
+[앞선 절이 있을 때만: First read [cold-read/prior.md의 절대 경로] once. It holds the earlier sections of the same manuscript, which you have already read. Do not report catches for it.]
+
 Read [cold-read/text.md의 절대 경로] once, from the first sentence to the last, the way a reader reads: one sentence at a time, keeping in mind what the earlier sentences gave you and what you expect next. Do not open any other file.
 
 Every time your reading catches, stop and note it:
 - location (paragraph number, sentence number),
-- type: 연결 (you could not tell what a sentence starts from or what a word refers to), 호흡 (a sentence piles up separate claims, long brackets or chained modifiers), 어휘 (the meaning is clear but the word combination is not how the field says it, or a modifier leaves its scope vague, e.g. you cannot tell whether a property is shared or held by each item), 중복 (you were told something you already knew from earlier in the text), 군더더기 (a word or bracketed detail that adds nothing the reader needs here, e.g. "together", "respectively" without a list, an enumeration of a standard set; a modifier that makes scope explicit, such as "distinct", "each" or "its own", is not 군더더기),
+- type: 연결 (you could not tell what a sentence starts from or what a word refers to), 호흡 (a sentence piles up separate claims, long brackets or chained modifiers), 어휘 (the meaning is clear but the word combination is not how the field says it, or a modifier leaves its scope vague, e.g. you cannot tell whether a property is shared or held by each item), 중복 (you were told something you already knew from earlier in the text, or from the earlier sections when they were given: the same meaning counts even when the words differ, and this includes a sentence that only announces an analysis or comparison the earlier section already described, even if a table or figure pointer is attached; for a catch against the earlier sections, quote the earlier sentence, say whether the whole sentence or only a phrase repeats it, and say what the sentence still tells you that the earlier section did not, such as a result, a number, or a table or figure pointer, or "nothing"), 군더더기 (a word or bracketed detail that adds nothing the reader needs here, e.g. "together", "respectively" without a list, an enumeration of a standard set; a modifier that makes scope explicit, such as "distinct", "each" or "its own", is not 군더더기),
 - what you were holding and what you expected at that point, and what happened instead.
 
 Report only where reading catches. Do not score the text and do not rewrite it.
@@ -35,7 +38,9 @@ Write your notes to [cold-read/read-<회차>.md의 절대 경로]. Do not modify
 | 회차 | 위치 | 종류 | 독자가 들고 있던 것 → 기대한 것 → 실제 | 분류 | 처리 |
 |---|---|---|---|---|---|
 
-분류는 여섯 중 하나다.
+분류는 일곱 중 하나다.
+
+- **앞 절과 겹침:** 독자가 앞선 절(`prior.md`)이 이미 말한 뜻을 다시 들었다고 적었다. 독자가 적은 "앞 절에 없던 것"으로 가른다. (1) 문장 전체가 겹치고 남는 것이 "nothing"이거나 표·그림 인용뿐이면 문장을 빼고, 인용은 그 표·그림의 값이 처음 나오는 문장으로 옮긴다. (2) 구 하나가 겹치면, 그 구가 범위·분모·대상을 정해 문장이 성립하는 데 필요한지 본다. 필요하면 두고 "처리"에 이유를 적는다. 필요 없으면 뺀다. (3) 같은 절 말뭉치의 모델 문단이 같은 자리에 같은 장치(표 안내 첫 문장, 범위 문두)를 쓰면 두고, 말뭉치 문단·문장ID를 적는다. 분석을 다시 소개하는 여는 문장과 지표의 정의를 다시 푸는 구절은 말뭉치에 있더라도 앞 절이 같은 말을 했으면 (1)·(2)로 본다. 뺀 문장과 구는 지우지 않고 선택 지점 절에 원문대로 남긴다.
 
 - **인용, 설명 안 함:** 독자가 분야 표준 용어·지표·방법의 뜻을 물었다(예: "이 지표가 무엇을 재는가", "이 방법이 무엇인가"). 분야 표준이라는 근거는 같은 절 말뭉치가 그것을 이름과 인용만으로 쓰는 것이다(말뭉치 문단·문장ID). 설명을 더하지 않는다. 첫 언급에 이름과 정의 원전 인용이 붙어 있는지만 본다. 인용이 없으면 인용을 붙이고(그 문장은 C3절 정확성 검토로), 있으면 그대로 둔다. "처리"에 말뭉치 ID와 인용을 적는다. 설명을 더하는 "고침"이 아니므로 수렴을 막지 않는다. 우리 원고가 새로 정의한 지표나 분야 표준과 다르게 쓴 지표는 여기에 넣지 않고 따로 판단한다.
 - **유지(지도 검토):** C1절의 세 "바꾸지 않을 것" 목록(문단·문장·단어) 중 어디에든 든 곳이 목록의 이유와 같은 이유로 걸렸다. 고치지 않고 "처리"에 수준·회차·목록 항목을 적는다. "고침"이 아니므로 수렴을 막지 않는다. 독자가 문장이 무엇을 받는지, 무엇을 가리키는지 알 수 없었다는 연결 지적은 목록에 있어도 따로 판단한다. "바꾸지 않을 것" 목록은 차가운 독자에게 주지 않는다([지도 검토](supervisor-review.md)).
