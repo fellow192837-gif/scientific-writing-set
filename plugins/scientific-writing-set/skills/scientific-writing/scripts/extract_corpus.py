@@ -27,7 +27,7 @@ import pymupdf
 
 SECTIONS = [
     ("I", r"(introduction|background)"),
-    ("M", r"(methods?|materials and methods|methods and materials|patients and methods|method and materials)"),
+    ("M", r"(methods?|materials? and methods?|methods? and materials?|patients and methods|subjects and methods|participants and methods)"),
     ("R", r"results?"),
     ("D", r"(discussion|general discussion)"),
     ("Dsub", r"(conclusions?|limitations?|limitations and future directions|strengths and limitations"
@@ -157,18 +157,27 @@ def read_pages(doc):
 def body_size(pages):
     """본문 글자 크기. 마지막 값을 body_size.value에 둔다(머리글 판정에서 씀)."""
     cnt = Counter()
+    exact = {}
     for _, _, blocks in pages:
         for b in blocks:
             for l in b["lines"]:
                 for t, size, font, bold, *_ in l["spans"]:
                     if not bold:
-                        cnt[round(size * 2) / 2] += len(t)
-    body_size.value = cnt.most_common(1)[0][0]
+                        k = round(size * 2) / 2
+                        cnt[k] += len(t)
+                        exact.setdefault(k, Counter())[round(size, 2)] += len(t)
+    # 0.5pt 단위로 묶어 고른 뒤, 그 묶음에서 가장 많은 실제 크기를 돌려준다. 묶음 값(예: 7.8pt → 8.0)을
+    # 그대로 쓰면 is_body의 0.2pt 허용 범위를 벗어나 본문이 하나도 잡히지 않는다(Cereb Cortex 7.8pt,
+    # Psychol Med 9.75pt, 2026-11-07).
+    def real(k):
+        return exact[k].most_common(1)[0][0]
+    top = cnt.most_common(1)[0][0]
+    body_size.value = real(top)
     # 둘째 본문 크기: Methods를 본문보다 작게 조판하는 학술지(Mol Psychiatry 등). 비굵은 글자의 15% 이상이고
     # 본문보다 1.5pt 이내로 작은 크기만 인정한다(참고문헌·표의 더 작은 글자는 제외).
     tot = sum(cnt.values())
-    body_size.candidates = {k for k, v in cnt.items()
-                            if k != body_size.value and v >= 0.15 * tot and 0 < body_size.value - k <= 1.5}
+    body_size.candidates = {real(k) for k, v in cnt.items()
+                            if k != top and v >= 0.15 * tot and 0 < top - k <= 1.5}
     body_size.extra = set()  # 기본은 한 크기. paragraphs()가 M·R이 비었을 때만 candidates를 켠다
     return body_size.value
 

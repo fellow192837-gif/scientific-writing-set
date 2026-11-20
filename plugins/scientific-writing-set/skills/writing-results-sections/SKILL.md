@@ -25,6 +25,10 @@ Use the brief's shared comparison axes to express each selected feature and cont
 
 ## Sequence the findings
 
+Follow the order of the Methods analysis subsections: the reader expects results in the order the Methods announced the analyses, and each Results paragraph mirrors the structure of its matching Methods paragraph (same measures, same comparison, same correction family). Depart from it only where the paper frame records a corpus reason.
+
+Write numbers and symbols in the reporting format fixed in paper-frame.md section 0-2 from the first draft (what goes in parentheses, where descriptive values, CIs and denominators sit, statistical symbols). Register every number in the value ledger and give its value ID in the draft block. Prefer the plain comparison the test supports ("lower than", "the lowest of the four states") over a superlative or evaluative word the corpus does not use.
+
 Lead with the tested result or the descriptive contrast needed to read the next result. Add the quantities and qualifications that establish it; report the remaining tested scope without suggesting equality. A nearby Methods definition can be referenced briefly if needed for an antecedent, not re-explained automatically.
 
 Write “No contrast for … passed correction within its family” when that is what the results support. Do not turn non-significance into no effect, preservation, or equivalence. Keep an uncorrected result's status explicit; do not rename it a trend to elevate it.
@@ -51,3 +55,5 @@ Reverse-check that all reported metric families and presented comparison units a
 - [ ] 보고한 지표군과 제시한 비교 단위가 모두 다뤄졌다. 보정하지 않은 결과를 높이지 않았다.
 - [ ] 비유의를 동등성으로 쓰지 않았고, 서로 다른 지표를 하나의 효과로 묶지 않았다.
 - [ ] 해석과 기전 문장이 없다.
+- [ ] 문단 순서와 짜임이 대응하는 Methods 분석 문단을 따른다(다르면 논문 틀의 말뭉치 근거가 있다).
+- [ ] 괄호 내용과 수치의 자리가 `paper-frame.md` 0-2절과 같고, 모든 수치에 값ID가 있다.

@@ -49,7 +49,7 @@ Numeric thresholds such as sentence length or sentences per paragraph are not se
 
 ## 프로젝트의 절 규칙
 
-프로젝트에 Methods 규칙 문서(예: `references/analysis/profiles/methods-rules.md`)나 자동 검사 스크립트(예: scientific-writing 스킬 폴더의 `scripts/check_draft.py`)가 있으면, 서술을 시작하기 전에 규칙 문서를 읽고 C1절(지도 검토)로 넘기기 전에 검사를 돌린다. 지도 검토에 그 출력을 넘긴다. 검사 출력과 처리(고침 / 유지와 이유)를 `draft.md` C절에 적는다. 프로젝트 규칙이 이 스킬의 기본값과 다르면 프로젝트 규칙을 따른다.
+프로젝트에 Methods 규칙 문서(예: `references/analysis/profiles/methods-rules.md`)나 자동 검사 스크립트(scientific-writing 스킬 폴더의 `scripts/check_draft.py`, `check_language.py`)가 있으면, 서술을 시작하기 전에 규칙 문서를 읽고 C1절(지도 검토)로 넘기기 전에 검사를 돌린다(순서와 처리는 [독자로 읽으며 쓰기](../scientific-writing/references/reading-while-writing.md)의 C절 자동 검사). 지도 검토에 그 출력을 넘긴다. 검사 출력과 처리(고침 / 유지와 이유)를 `draft.md` C절에 적는다. 프로젝트 규칙이 이 스킬의 기본값과 다르면 프로젝트 규칙을 따른다.
 
 ## 이 절에 더하는 완료 조건
 

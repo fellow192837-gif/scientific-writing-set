@@ -8,7 +8,7 @@
     {
       "name": "scientific-writing-set",
       "source": "./plugins/scientific-writing-set",
-      "description": "절 지도 → brief → 서술 → 지도 검토(문단·문장·단어) → 차가운 독자 → 정확성 검토로 원고를 쓰는 스킬 5개, 검토 에이전트 5개, 말뭉치·초안 검사 스크립트"
+      "description": "논문 틀 → 절 지도 → brief → 서술 → 자동 검사 → 지도 검토(문단·문장·단어) → 차가운 독자 → 정확성 검토로 원고를 쓰는 스킬 7개, 검토 에이전트 6개, 말뭉치·초안·언어·수치 검사 스크립트"
     }
   ]
 }

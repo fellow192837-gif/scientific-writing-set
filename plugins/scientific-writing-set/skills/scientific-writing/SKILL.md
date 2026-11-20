@@ -16,6 +16,8 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 | 파일 | 만드는 단계 | 형식 |
 |---|---|---|
 | `paper-frame.md` (원고 폴더) | 0a단계 (원고마다 한 번) | [논문 틀 형식](../structuring-scientific-prose/references/paper-frame-template.md) |
+| 저자 결정 장부, 읽기 기록 (원고 폴더) | 0a단계에 만들고 모든 단계에서 더함 | [저자 장부](references/author-ledger.md) |
+| `values.csv` 값 장부 (원고 폴더) | 수치를 쓰는 절(Results, 초록) 전에 | `scripts/check_values.py` 첫머리 |
 | `section-map.md` | 0b단계 (절마다 한 번) | [절 지도 형식](../structuring-scientific-prose/references/section-map-template.md) |
 | `brief.md` | 1–2단계 | [brief 형식](../structuring-scientific-prose/references/brief-template.md) |
 | `draft.md` | 3단계 | [draft 형식](references/reading-while-writing.md) |
@@ -26,7 +28,7 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 
 검토는 이 플러그인의 에이전트로 돌린다. 지도 검토 셋(`scientific-writing-set:paragraph-supervisor`, `sentence-supervisor`, `word-supervisor`), 차가운 독자(`scientific-writing-set:cold-reader`), 정확성 검토(`scientific-writing-set:accuracy-reviewer`)다. 순서는 말뭉치와 지도자 수정에 견준 판단(지도 검토: 문단 → 문장 → 단어)이 먼저이고, 읽기 점검(차가운 독자)과 사실 대조(정확성 검토)가 나중이다. 지시문은 위 참조 파일과 같다. 에이전트가 없는 환경에서는 참조 파일의 지시문을 그대로 하위 에이전트에 준다.
 
-서술 스킬(writing-methods-sections, writing-results-sections, chaining-evidence)은 이 스킬의 `references/`를 함께 쓴다. 다섯 스킬은 한 세트로 설치한다.
+서술 스킬(writing-introduction-sections, writing-methods-sections, writing-results-sections, chaining-evidence)은 이 스킬의 `references/`를 함께 쓴다. 서론과 연구 당위를 주장하는 글은 서술 전에 building-introduction-arguments로 `argument-map.md`를 만들고 논증 검토(`scientific-writing-set:argument-reviewer`; 지시문은 에이전트 정의 파일에 있다)를 받는다. 서론은 writing-introduction-sections가 쓰고, chaining-evidence는 고찰과 그 밖의 논증 글(연구비 당위, 심사 답변)을 쓴다. 일곱 스킬은 한 세트로 설치한다.
 
 원고 파일(Word, 볼트 정본)은 사용자가 가안을 승인한 뒤에만 고친다.
 
@@ -34,13 +36,14 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 
 | 단계 | 담당 | 끝나면 있어야 하는 것 | 다음 단계로 가는 조건 |
 |---|---|---|---|
-| 0a 논문 틀 | structuring-scientific-prose | `paper-frame.md` 0–6절: 말뭉치 틀, 쓸 것과 뺄 것, 칸, 배정 | 원고 폴더에 `paper-frame.md`가 없거나 저자가 틀·판정을 바꿨을 때 수행한다. 그 형식의 완료 조건을 모두 충족한다. 2절의 "미정" 항목은 저자에게 묻고, 답을 기다리는 동안 그 항목은 쓰지 않는다 |
+| 0a 논문 틀 | structuring-scientific-prose | `paper-frame.md` 0–6절: 말뭉치 틀, 보고 형식(0-2절), 쓸 것과 뺄 것, 칸, 배정. 저자 결정 장부 | 원고 폴더에 `paper-frame.md`가 없거나 저자가 틀·판정을 바꿨을 때 수행한다. 그 형식의 완료 조건을 모두 충족한다. 2절의 "미정" 항목은 저자에게 묻고, 답을 기다리는 동안 그 항목은 쓰지 않는다 |
 | 0b 절 지도 | structuring-scientific-prose | `section-map.md` 0–6절 | `paper-frame.md`가 있고, 대상이 절 전체이거나 대상 문단의 절에 `section-map.md`가 없을 때 수행한다. 그 형식의 완료 조건을 모두 충족한다. 사용자가 절 지도만 요청했으면 4단계로 가서 지도를 전달한다 |
 | 1 범위 | 이 스킬 | `brief.md`의 0절: 대상 문단 원문, 앞뒤 문단, 저자 결정 원문, **지정 원문 목록** | 지정 원문 목록을 사용자가 정했거나 승인했다 |
 | 2 분석 | structuring-scientific-prose | `brief.md` 1–7절 | 그 스킬의 완료 조건을 모두 충족한다 |
-| 3 서술 | writing-methods-sections / writing-results-sections / chaining-evidence, 검토 에이전트 다섯 | `draft.md` A–F절 (C1 지도 검토 문단·문장·단어 → C2 차가운 독자 → C3 정확성 검토) | 그 스킬의 완료 조건과 [draft 형식](references/reading-while-writing.md)의 공통 완료 조건을 모두 충족한다 |
+| 2b 읽기와 논증 (서론·당위 글만; **1 범위 뒤, 2 분석 전에** 한다) | building-introduction-arguments, argument-reviewer | `argument-map.md` 0–5칸: 저자의 읽기 기록(도움 요약, 저자 메모), 필연성 사슬, 보정 상태가 있는 근거 장부, 반대 증거 | 그 스킬의 완료 조건을 모두 충족한다. 저자가 아직 읽지 않은 문헌은 막지 않고 목록으로 알린다. 2 분석은 이 지도에서 brief의 "서론 칸"과 "인용한 선행 결과" 표를 옮긴다 |
+| 3 서술 | writing-introduction-sections / writing-methods-sections / writing-results-sections / chaining-evidence, 검토 에이전트 다섯 | `draft.md` A–F절 (C 자동 검사 `check_draft`·`check_language`·`check_values` → C1 지도 검토 문단·문장·단어 → C2 차가운 독자 → C3 정확성 검토) | 그 스킬의 완료 조건과 [draft 형식](references/reading-while-writing.md)의 공통 완료 조건을 모두 충족한다 |
 | 3b 메시지 시험 (원고 전체가 있을 때) | 이 스킬, `scientific-writing-set:cold-reader` (메시지 재구성 모드, 새로 띄움) | `message-test/compare-<회차>.md` | 서론부터 고찰까지 쓴 판이 있을 때, 그리고 그 뒤 절 단위 고침마다 수행한다. [차가운 독자](references/cold-reader.md)의 "메시지 재구성 시험"이 멈추는 조건을 충족한다 |
-| 4 전달 | 이 스킬 | 사용자에게 보낸 깨끗한 가안, 선택 지점, 걸린 곳 목록, 미확인 목록 | — |
+| 4 전달 | 이 스킬 | 사용자에게 보낸 깨끗한 가안, 선택 지점, 걸린 곳 목록, 미확인 목록, 설명 점검 목록(기본값으로 승인했고 저자의 이유가 아직인 결정) | 지도자에게 보내기 전, 저자가 원하면 [저자 장부](references/author-ledger.md) 3절의 설명 점검을 한다. 점검은 전달을 막지 않는다 |
 
 **지정 원문 목록 = 모델 논문 한 편 + 보충 원문:**
 
@@ -82,7 +85,9 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 - 절의 `section-map.md` 없이 문단 `brief.md`를 만들기 시작했다.
 - 저장본의 SHA-256이나 근거 파일 기록을 확인하지 않고 행을 옮겼다.
 - 원문 대신 요약 노트나 이전 비교 노트를 근거로 연결 관찰을 적었다.
-- `draft.md`의 문장에 정보ID가 없다.
+- `draft.md`의 문장에 정보ID가 없다. 우리 결과 수치가 있는 문장에 값ID가 없다.
+- 논문 틀 0-2절 보고 형식 없이 Results·초록 문장을 쓰기 시작했다.
+- 보정 상태를 확인하지 않은 선행 결과를 근거 문장에 넣었다.
 - 새 단위를 쓰는데 "작은 수정"이라며 단계를 줄였다(요청 종류를 가르지 않고 줄였다).
 - 완료 조건을 확인하지 않고 "끝났다"고 보고하려 한다.
 - 고친 문장을 다시 검토에 보내지 않고 전달하려 한다(사용자가 준 수정점, 지도자·공저자 수정을 적용한 경우도 같다).
@@ -102,6 +107,9 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 | "수정점을 그대로 적용했으니 다시 볼 것이 없다" | 고친 문장은 정확성 검토를, 고친 문단은 차가운 독자를 다시 거친다. 수렴할 때까지 돈다. |
 | "지도자가 고친 문장이니 맞을 것이다" | 흐름을 위해 다시 쓴 문장은 사실이 바뀌기 쉽다. 같은 검토를 거치고, 어긋나면 되돌리지 않고 여쭌다. |
 | "회차를 충분히 돌았다" | 멈추는 기준은 회차 수가 아니라 수렴이다. 새로 고칠 곳이 없고 같은 지적만 되풀이될 때 멈춘다. 차가운 독자가 세 회차 이어 새 "고침"을 내면 걸린 종류에 맞는 지도 검토(연결·중복 → 문단, 호흡 → 문장, 어휘·군더더기 → 단어)를 다시 돌려 무엇이 중요한지부터 가린다. |
+| "표기는 검토에서 잡으면 된다" | 표기를 검토로 잡으면 회차가 표기 때문에 돈다. 괄호·수치·기호는 논문 틀 0-2절에서 쓰기 전에 정한다. |
+| "같은 연구실 논문이니 근거로 써도 된다" | 보정 뒤 남지 않은 결과는 누구의 논문이든 근거가 아니다. brief의 "인용한 선행 결과" 표에서 보정 상태를 확인한다. |
+| "저자가 승인했으니 이유는 안다" | 기본값 승인은 이유를 안다는 뜻이 아니다. 장부에 "어떻게 정했나"를 남기고, 이유가 비어 있으면 전달 때 알린다. |
 | "지도 검토는 내가 해도 된다" | 자기 글에 순위를 매기면 이미 쓴 것을 지키는 쪽으로 기운다. 새 에이전트가 말뭉치와 지도자 수정을 근거로 한다. |
 | "그 세부는 보충자료로 보냈으니 본문 구는 대략 맞으면 된다" | 보충 배정은 생략만 허락한다. 본문에 남긴 이름·구성·범위는 실행과 같아야 한다. 정확성 검토(draft.md C3절)가 이것을 확인한다. |
 
@@ -118,6 +126,10 @@ description: Coordinates the drafting of scientific manuscript text one unit at 
 - **판정:** 지도 검토(문단·문장·단어를 말뭉치와 지도자 수정에 견줌), 서술 검토(차가운 독자), 정확성 검토를 나눈다. 선행문헌 유사성 점수나 LLM의 글맛 점수는 매기지 않는다. 지도 검토도 점수가 아니라 근거(말뭉치 문단·문장ID, 말뭉치 계수, 지도자 수정, 프로젝트 규칙) 있는 판정만 낸다.
 - **사용자가 고를 곳:** 넣을지 말지, 어떻게 쓸지를 사용자가 골라야 하면 대안을 버리지 않고 `draft.md` 선택 지점 절에 저장한다(형식은 [draft 형식](references/reading-while-writing.md)). 초안은 한 판으로 쓰고, 고를 지점에서만 대안 2–3개를 둔다. 순차 개정에서 버린 문구를 다시 만들 필요가 없고, 사용자가 나란히 비교할 수 있다.
 - **추천:** 선택지를 물을 때는 추천을 하나 고르고, 그 근거를 지정 원문(원문ID와 인용)과 `brief.md`의 선행문헌 제시 방식에서 댄다. 우리 경우가 원문과 다른 점도 함께 적는다. 근거 없는 추천은 사용자가 판정할 수 없다.
+- **앞에서 정한다:** 검토 회차는 비싸다(에이전트 한 번에 수만 토큰). 쓰고 나서 고칠 수 있는 것 가운데 미리 정할 수 있는 것은 미리 정한다. 표기는 논문 틀 0-2절, 수치는 값 장부, 근거의 보정 상태는 brief와 argument-map 장부에서 쓰기 전에 정한다.
+- **기계가 셀 것은 기계가 센다:** 문장 길이, 수식어의 말뭉치 횟수, 특이어, 응집 비율, 수치 대조는 스크립트(`check_draft.py`, `check_language.py`, `check_values.py`)가 지도 검토 전에 센다. 에이전트는 그 출력을 근거로 판단만 한다. 스크립트 값은 점수가 아니다. 비율 지표가 말뭉치 범위 밖이라는 사실만으로 고치지 않는다. 말뭉치 0회 수식어의 처리는 따로 정해져 있다(논문 틀 0-2절).
+- **저자가 안다:** 결정은 저자 결정 장부에 "어떻게 정했나"와 저자의 말로 쓴 이유를 함께 남긴다. Claude는 이유를 지어 채우지 않는다. 서론·고찰의 근거 문헌은 저자가 읽고, Claude는 목록과 도움 요약으로 돕는다. 장부와 읽기는 기록이지 관문이 아니다([저자 장부](references/author-ledger.md)).
+- **판은 git이 관리한다:** 판마다 파일을 복사하지 않는다. 결정이나 검토 회차가 끝날 때 사용자 승인을 받아 커밋하고, 변경표는 diff로 만든다([저자 장부](references/author-ledger.md)의 "판 관리").
 
 ## 작업 기록
 
