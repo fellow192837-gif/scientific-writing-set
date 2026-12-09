@@ -1,0 +1,8 @@
+{
+  "name": "korean-presentation-set",
+  "version": "0.1.0",
+  "description": "한국어 학술 발표(HTML 덱 + 한국어 발표 원고)를 깊이 기준으로 쓰고, 정한 해석 틀 안에서 판을 비교하고, 장 순서대로만 듣는 청자 네 역할과 정확성 검토로 확인하고, 질문 대비 백업 덱을 따로 만드는 스킬·에이전트·명령 세트",
+  "author": {
+    "name": "Yongju Jang"
+  }
+}

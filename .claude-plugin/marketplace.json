@@ -9,6 +9,11 @@
       "name": "scientific-writing-set",
       "source": "./plugins/scientific-writing-set",
       "description": "논문 틀 → 절 지도 → brief → 서술 → 자동 검사 → 지도 검토(문단·문장·단어) → 차가운 독자 → 정확성 검토로 원고를 쓰는 스킬 7개, 검토 에이전트 6개, 말뭉치·초안·언어·수치 검사 스크립트"
+    },
+    {
+      "name": "korean-presentation-set",
+      "source": "./plugins/korean-presentation-set",
+      "description": "한국어 학술 발표: 깊이 기준, 정한 해석 틀 안의 판 비교, 장 순서대로만 듣는 청자 네 역할, 정확성 검토, 백업 Q&A 덱, 재검토와 PDF 렌더링 확인"
     }
   ]
 }
