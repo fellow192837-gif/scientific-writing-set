@@ -1,96 +1,98 @@
 ---
 name: presentation-review-loop
-description: Use when a Korean academic presentation (HTML deck + Korean spoken script) has a draft and needs review before delivery, after any edit to its screens or script, or before sending a deck or PDF to the user. Runs the listener roles (questioner, mixed audience, methods critic, interpretation check), the accuracy check, re-review after every fix, and the PDF rendering check.
+description: Use when a Korean academic presentation (HTML deck + Korean spoken script) has a draft and needs review before delivery, after any edit to its screens or script, or before sending a deck or PDF to the user. Extracts each slide as text plus projected image, runs the listener roles (questioner, mixed audience, methods critic, interpretation check) and the accuracy check, sorts findings into deck fixes, backup questions and questions needing new analysis, re-reviews after every fix with round-by-round tracking, and checks the PDF rendering.
 ---
 
 # 발표 검토 흐름
 
-**발표는 들으며 따라가는 것이다.** 그래서 검토자는 독자가 아니라 청자다. 장 순서대로 한 장씩만 듣고, 앞 장으로 돌아가거나 다음 장을 미리 보지 못한다. 장이 끝날 때마다 적은 메모만 들고 다음 장으로 간다.
+**발표는 들으며 따라가는 것이다.** 그래서 검토자는 독자가 아니라 청자다. 청자는 투사된 화면과 그 장의 말을 장 순서대로 한 장씩만 받는다. 앞 장으로 돌아가거나 다음 장을 미리 보지 못하고, 장마다 적은 메모만 들고 다음 장으로 간다.
 
-## 0. 입력 계약: text.txt
+스크립트는 이 스킬 폴더의 `scripts/`에 있다. 아래 명령의 `$S`가 그 폴더다.
 
-덱 생성기가 무엇이든, 검토 전에 장마다 화면 글과 말을 담은 `text.txt`를 만든다.
+## 0. 시작 전: frame.md와 장 추출
 
+**frame.md.** 덱 폴더에 `frame.md`가 있는지 본다. 없으면 `presentation-variants`의 양식으로 쓰고 사용자에게 확인받는다. 검토에 쓰는 곳은 "정한 해석" 절과 "유의 기준" 절이다.
+
+**장 추출.** 매 회차, 검토할 판에서 다시 뽑는다.
+
+```bash
+python $S/extract_deck.py deck.html script.md review/rev1/main --audience "학과 콜로키움, 학부생~교수, 15분"
+python $S/extract_deck.py backup.html backup_script.md review/rev1/backup --label B
 ```
-=== 1장 ===
-화면:
-(화면에 보이는 글. 그림은 [그림: 무엇을 보여 주는지])
-말: (그 장에서 하는 말 전체)
-```
 
-- 그림은 alt 글이나 한 줄 설명으로 바꿔 적는다. 청자는 그림을 그 설명으로만 본다.
-- 백업 덱도 같은 형식으로 따로 만든다(`backup_text.txt`).
-- 실행 폴더는 덱 옆에 `review/<회차>/`로 둔다. 회차는 `r1`, `r2`처럼 매긴다.
+- 원고 md는 `## `로 시작하는 줄 하나가 한 장이다(덱 순서대로).
+- 장마다 `NN.txt`(화면 글+말)와 `NN.png`(투사 화면)가 생긴다. 화면 글은 HTML 파서로 뽑는다. 정규식으로 뽑으면 `<`나 `&nbsp;`가 깨져, 정확성 검토가 없는 오류를 보고한다.
+- **그림은 필수다.** 그림과 말이 어긋나는 곳(색, 개수, 범례)은 그림을 본 청자만 잡는다. 글만 있는 `text.txt`(`listener_feed.py split`)는 그림을 만들 수 없을 때만 쓰고, 그 사실을 요약에 적는다.
+- 추출 끝의 PDF 검사에서 쪽 수가 안 맞거나 "bottom edge" 경고가 나오면, 검토 전에 먼저 본다.
+- `--audience`에는 행사·청중·길이만 쓴다. 연구 내용은 쓰지 않는다.
 
 ## 1. 청자 네 역할 (`listener` 에이전트)
 
-| 역할 | 장마다 하는 일 | 끝에 내는 것 | 백업 대조 |
+| 역할 | 장마다 | 끝에 | 백업 대조 |
 |---|---|---|---|
-| (a) 질문자 | 궁금해진 곳을 메모 | 질문 목록(우선순위 순) | 백업 장으로 답이 되는지 |
-| (b) 청중 셋 | 학부생·임상 대학원생·교수 각각, 따라가지 못하게 된 곳 | 사람마다 놓친 지점과 그 뒤 영향 | - |
-| (c) 반박자 | 반박할 곳을 모음 | 반박 목록(강한 순) | 백업 장이 반박에 답이 되는지 |
-| (d) 해석 전달 | 이 연구가 무엇을 말하는지 장마다 갱신 | "이 연구가 말한 것" 한 문장 | - |
-
-**실행 순서 (역할마다 장 수만큼 호출):**
+| (a) 질문자 | 궁금해진 곳 | 질문 목록 + "답하려면" | 질문 대조 표 + 백업 장 직답 판정 |
+| (b) 청중 셋 | 학부생·임상 대학원생·교수 각각 놓친 곳 | 사람마다 놓친 지점과 그 뒤 영향 | - |
+| (c) 반박자 | 반박할 곳 | 반박 목록 + "답하려면" | 질문 대조 표 + 백업 장 직답 판정 |
+| (d) 해석 전달 | "이 연구가 말한 것" 갱신 | 한 문장 | - |
 
 ```bash
-S=<plugin>/skills/presentation-review-loop/scripts
-python $S/listener_feed.py split text.txt review/r1 --audience "학과 콜로키움, 학부생~교수, 15분"
-python $S/listener_feed.py prompt review/r1 --role d --slide 1   # 출력 전체를 listener 에이전트의 프롬프트로
-# 에이전트가 review/r1/d/01.md를 쓰면 다음 장
-python $S/listener_feed.py prompt review/r1 --role d --slide 2
-...
-python $S/listener_feed.py prompt review/r1 --role d --stage end
-python $S/listener_feed.py prompt review/r1 --role a --stage backup --backup backup_text.txt   # (a)·(c)만
-python $S/listener_feed.py status review/r1
+R=review/rev1
+python $S/listener_feed.py prompt $R --deck $R/main --role d --slide 1    # 출력 전체를 listener 프롬프트로
+python $S/listener_feed.py prompt $R --deck $R/main --role d --stage end
+python $S/listener_feed.py prompt $R --deck $R/main --role a --stage backup --backup $R/backup   # a·c만
+python $S/listener_feed.py status $R --deck $R/main
 ```
 
-- **장마다 새 에이전트를 띄운다.** 같은 에이전트에 이어서 보내면 앞 장 원문이 맥락에 남는다. 그러면 청자 조건이 깨진다.
-- 네 역할은 서로 독립이므로, 같은 장 번호의 네 호출을 한 메시지에서 병렬로 보낸다.
+- **장마다 새 에이전트를 띄운다.** 같은 에이전트에 이어서 보내면 앞 장 원문이 맥락에 남아 청자 조건이 깨진다. 같은 장 번호의 네 역할은 한 메시지에서 병렬로 보낸다.
 - 프롬프트는 스크립트 출력을 그대로 넘긴다. 내 생각, 앞 회차 결과, 해석 틀은 덧붙이지 않는다.
-- `--audience`에는 행사·청중·길이만 쓴다. 연구 내용은 쓰지 않는다.
-- 장이 많아 비용이 크면, 역할별로 모델을 낮출 수 있다(Agent 호출의 `model`). (d)와 (c)는 낮추지 않는다.
+- 비용이 크면 (a)·(b)만 모델을 낮출 수 있다(Agent 호출의 `model`). (c)·(d)는 낮추지 않는다.
 
 ## 2. 정확성 검토 (`presentation-accuracy` 에이전트)
 
-말과 화면의 문장을 모두 근거 파일과 대조한다. 근거 파일은 원고, 결과 표, 분석 보고서, 결정 기록이다. 호출할 때는 `text.txt`, 근거 파일 경로, 출력 경로를 준다. 청자 검토와 병렬로 돌려도 된다.
+청자 검토와 병렬로 돌린다. 줄 것은 다음과 같다: 장 폴더(`main`, `backup`), `frame.md`, 근거 파일 경로, 출력 `$R/accuracy.md`. 2회차부터는 앞 회차 `accuracy.md`도 준다. 그러면 검토자가 앞 회차 지적이 해결됐는지 추적한다.
 
-scientific-writing-set 플러그인의 `accuracy-reviewer`를 써도 된다. 그때는 `text.txt`를 문장 번호를 붙인 `check/text.md`로 바꿔 넘긴다.
+## 3. 결과 나누기: summary.md
 
-## 3. 결과 모으기와 고치기
+`$R/summary.md`를 쓴다. 맨 앞에는 (d)의 한 문장과 `frame.md`의 정한 해석을 나란히 놓는다. 지적은 다음 다섯 칸으로 나눈다. **한 지적은 한 칸에만 넣는다.**
 
-`review/<회차>/summary.md`에 다음을 모은다.
+| 칸 | 들어가는 것 | 다음 행동 |
+|---|---|---|
+| ① 덱 수정 | 정확성 "틀림"류, 그림-말 어긋남, (b)에서 둘 이상이 놓친 장, (d)가 정한 해석과 다르게 들은 장 | 사용자 승인 뒤 고침 |
+| ② 백업 질문 | (a)·(c)의 질문·반박 가운데 발표 안 설명으로 답할 수 있는 것, 백업 대조에서 불만족·부분인 것 | `backup-qa-deck`으로 |
+| ③ 틀에 관한 지적 | "정한 해석이 자료를 넘는다", "다른 해석이 낫다" 같은 의견. 청자·검토자 누구에게서 나왔든 | **덱을 고치지 않는다.** ②의 백업 질문 목록에 "예상 질문"으로만 넣는다 |
+| ④ 새 분석 필요 | 답하려면 지금 근거 파일에 없는 분석이 있어야 하는 질문 | `$R/needs-analysis.md`에 모아 사용자에게 묻는다. 덱 수정과 섞지 않는다 |
+| ⑤ 해결 추적 | 앞 회차 지적의 해결/미해결 | 미해결은 ①로 다시 |
 
-1. (d)의 한 문장을 정한 해석 틀(`frame.md`)과 나란히 놓는다. 어긋나면 그 장이 어디인지 메모에서 찾는다.
-2. (b)에서 둘 이상이 놓친 장을 찾는다.
-3. 정확성 검토에서 "틀림"이 나온 문장을 모은다.
-4. (a)·(c)의 질문 가운데 백업으로 답이 안 된 것을 모은다. 이것은 `backup-qa-deck`으로 넘긴다.
+**③의 규칙.** 정한 해석 틀은 사용자와 지도교수가 정한 것이다. 검토 의견, 보충 지표, 내가 분석 중에 찾은 것으로 틀을 낮게 평가하거나 바꾸지 않는다. 틀과 어긋나 보이는 근거가 정한 분석 계획(원고·표)에 있는 것이면, 한 줄로 알리고 판단은 사용자에게 둔다.
 
-**고칠 때 지키는 것:**
-- 고치는 방향은 `presentation-depth`가 정한다. 청자가 "설명이 부족하다"고 해도 방법 설명을 덧붙이지 않는다. 그 설명이 다음 장을 따라가는 데 필요할 때만 넣고, 아니면 백업으로 보낸다.
-- 검토 의견이 사용자·지도교수가 정한 해석 틀과 어긋나면 고치지 않는다. 한 줄로 알리고 판단은 사용자에게 둔다(`presentation-variants` 참고).
+**①을 고칠 때.**
+- 방향은 `presentation-depth`가 정한다. "설명이 부족하다"는 지적에 방법 설명을 덧붙이지 않는다. 다음 장을 따라가는 데 필요할 때만 넣고, 아니면 ②로 보낸다.
 - 사용자가 직접 고친 문장은 보호한다. 바꿔야 하면 이유와 제안을 먼저 보인다.
 
 ## 4. 고친 뒤 재검토 (회차 한도 없음)
 
-**고친 판은 매번 다시 검토한다.** "적용했으니 끝"으로 넘기지 않는다.
+**고친 판은 매번 새 회차로 다시 검토한다.** "적용했으니 끝"으로 넘기지 않는다. 고친 곳에서 새 문제가 생기는 일이 흔하다.
+
+- 새 회차 폴더(`rev2`, `rev3` …)에서 장을 다시 뽑는다(0절).
+- 다시 돌릴 것은 고친 내용에 따라 정한다.
 
 | 고친 것 | 다시 돌릴 것 |
 |---|---|
-| 수치·유의·범위·출처가 든 문장 | 정확성 검토(바뀐 장만) |
-| 장 순서, 장 첫 문장, 개념이 처음 나오는 곳 | 청자 (b)·(d)(덱 전체, 새 회차) |
-| 해석·결론 장 | 청자 (d)와 (c)(덱 전체) |
-| 백업 장 | (a)·(c)의 backup 단계만 |
+| 수치·유의·범위·출처가 든 문장, 그림 | 정확성 검토(앞 회차 결과를 줌) |
+| 장 순서, 장 첫 문장, 개념이 처음 나오는 곳 | 청자 (b)·(d), 덱 전체 |
+| 해석·결론 장 | 청자 (c)·(d), 덱 전체 |
+| 백업 장 | 정확성 검토 + (a)·(c)의 backup 단계 |
 
-새 회차 폴더(`r2`, `r3` …)에 돌리고, `summary.md`에 앞 회차에서 해결된 것과 남은 것을 적는다. 지적이 더 줄지 않고 같은 곳을 맴돌면 멈추고 사용자에게 남은 것을 보인다.
+- `review/rounds.md`에 회차마다 한 줄을 남긴다: 회차, 날짜, 무엇을 고쳤는지, 돌린 검토, ①~④의 개수, 해결된 앞 회차 지적 수.
+- ①이 0이 되거나, 같은 곳을 맴돌며 줄지 않으면 멈춘다. 남은 것을 사용자에게 보인다.
 
 ## 5. PDF 렌더링 확인 (넘기기 전 마지막)
 
 ```bash
-python $S/render_pdf.py deck.html --show-fragments
+python $S/render_pdf.py deck.html
 ```
 
-- 페이지 수가 HTML의 장 수와 같은지 확인한다. 다르면 넘친 장이 있거나 인쇄 CSS가 없는 것이다.
-- "bottom edge" 경고가 난 장은 글이 잘렸는지 접촉 시트(`*.contact.png`)를 열어 눈으로 본다.
-- 한글 글꼴이 대체 글꼴로 바뀌지 않았는지 접촉 시트에서 본다.
-- PDF와 접촉 시트를 확인한 뒤에만 사용자에게 넘긴다. 확인하지 못한 것이 있으면 그렇다고 적는다.
+- 페이지 수가 HTML의 장 수와 같은지 본다.
+- "bottom edge" 경고가 난 장은 접촉 시트(`*.contact.png`)나 그 장 PNG를 열어, 글이 잘리거나 꼬리말과 겹치는지 눈으로 본다.
+- 한글 글꼴이 대체 글꼴로 바뀌지 않았는지 본다.
+- 확인한 뒤에만 넘긴다. 확인하지 못한 것이 있으면 그렇다고 적는다.
