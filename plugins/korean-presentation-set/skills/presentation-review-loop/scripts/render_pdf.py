@@ -62,7 +62,9 @@ def main():
     print('pages %d, slides in HTML %d%s' % (len(doc), expected, '' if len(doc) == expected else '  <-- MISMATCH: a slide spills onto another page or print CSS is missing'))
     for i, page in enumerate(doc, 1):
         h = page.rect.height
-        low = [b for b in page.get_text('blocks') if b[4].strip() and b[3] > h * 0.985]
+        # page-number footers ("7", "7 / 20") sit at the edge on purpose; skip them
+        low = [b for b in page.get_text('blocks') if b[4].strip() and b[3] > h * 0.985
+               and not re.fullmatch(r'[\d\s/·.|-]{1,9}', b[4].strip())]
         if low:
             print('page %d: text touches the bottom edge (possible clipping): %s' % (i, low[0][4].strip()[:60].replace('\n', ' ')))
         if not page.get_text().strip() and not page.get_images():
