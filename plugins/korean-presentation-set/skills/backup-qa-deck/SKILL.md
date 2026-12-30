@@ -32,7 +32,7 @@ description: Use when preparing backup slides for the question period of a Korea
 
 규칙:
 - 장 순서는 질문 주제(모형, 견고성, 교란, 해석)로 묶는다. 표지 장에는 백업 덱이라는 것과 장마다 질문 하나라는 것만 적는다.
-- 본발표와 같은 생성기·스타일을 쓰되, 출력은 다른 파일로 한다(예: `backup_qa.html`과 `## ` 머리로 장을 나눈 `backup_qa_script.md`).
+- 본발표와 같은 생성기·스타일을 쓰되, 출력은 다른 파일로 한다(예: `backup_qa.pptx`와 `## ` 머리로 장을 나눈 `backup_qa_script.md`).
 - 빌드 스크립트 머리에 근거 파일 목록을 적는다.
 
 ## 3. 확인

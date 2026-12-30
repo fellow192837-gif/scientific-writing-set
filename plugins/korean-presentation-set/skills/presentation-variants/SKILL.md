@@ -21,7 +21,7 @@ description: Use when making several versions of an interpretation, conclusion, 
 
 - 판은 3~5개를 만든다. 판마다 머리에 "틀과 다른 점" 한 줄을 적는다(예: "같은 해석, 함의를 처음 질문으로 되돌림").
 - 바뀌는 장만 바꾸고 나머지 장은 같게 둔다. 그래야 비교가 그 장의 차이만 본다.
-- 판마다 HTML과 원고를 따로 출력하고, `extract_deck.py`로 장 폴더(`review/variants/<판>/`)를 뽑는다. 판의 이름과 설명은 빌드 스크립트에 기록한다.
+- 판마다 덱(PPTX)과 원고를 따로 출력하고, `extract_deck.py`로 장 폴더(`review/variants/<판>/`)를 뽑는다. 판의 이름과 설명은 빌드 스크립트에 기록한다.
 - 틀 밖의 해석을 시험해 보고 싶으면, 판으로 만들지 않는다. 사용자에게 한 줄로 묻는다.
 
 ## 3. 비교시키기

@@ -91,6 +91,8 @@ def cmd_prompt(a):
         memo = '(첫 장입니다. 아직 들은 것이 없습니다.)' if i == 0 else memo_of(os.path.join(role_dir, '%02d.md' % slides[i - 1]['n']))
         L += ['단계: 장 듣기 (%d / 총 %d장)' % (i + 1, total), '',
               '지금까지 들고 온 메모:', memo, '', '지금 장(화면 그림은 이 파일 하나만 Read로 연다):', block(slides[i]), '',
+              '"## 이 장에서"에 "듣고 든 생각" 줄을 꼭 넣는다(b는 사람마다). 알아들은 문장이라도 듣는 순간 속으로 든 말이 있으면 문장을 짧게 인용하고 그 말을 그대로 적는다. '
+              '공감, 흥미, 의아함, 거부감 어느 쪽이든 실제로 든 것만 적고, 별생각 없이 지나갔으면 "없음"이라고 적는다.', '',
               '출력 파일: ' + os.path.abspath(os.path.join(role_dir, '%02d.md' % a.slide))]
     elif a.stage == 'end':
         memo = memo_of(os.path.join(role_dir, '%02d.md' % slides[-1]['n']))

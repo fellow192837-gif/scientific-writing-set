@@ -1,6 +1,6 @@
 ---
 description: 발표 덱을 장마다 화면 그림과 말로 뽑아, 청자 네 역할(질문자·청중 셋·반박자·해석 전달)과 정확성 검토로 한 회차 검토한다
-argument-hint: <deck.html> <script.md> [backup.html backup_script.md] [근거 파일 경로들] [--roles abcd]
+argument-hint: <deck.pptx|deck.html> [script.md] [backup.pptx backup_script.md] [근거 파일 경로들] [--roles abcd]
 ---
 
 `presentation-review-loop` 스킬을 읽고 그 흐름대로 한 회차를 돌린다. 인자: $ARGUMENTS

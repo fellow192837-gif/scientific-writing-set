@@ -1,6 +1,6 @@
 ---
 name: presentation-review-loop
-description: Use when a Korean academic presentation (HTML deck + Korean spoken script) has a draft and needs review before delivery, after any edit to its screens or script, or before sending a deck or PDF to the user. Extracts each slide as text plus projected image, runs the listener roles (questioner, mixed audience, methods critic, interpretation check) and the accuracy check, sorts findings into deck fixes, backup questions and questions needing new analysis, re-reviews after every fix with round-by-round tracking, and checks the PDF rendering.
+description: Use when a Korean academic presentation (PPTX or HTML deck + Korean spoken script) has a draft and needs review before delivery, after any edit to its screens or script, or before sending a deck or PDF to the user. Extracts each slide as text plus projected image, runs the listener roles (questioner, mixed audience, methods critic, interpretation check) and the accuracy check, sorts findings into deck fixes, backup questions and questions needing new analysis, re-reviews after every fix with round-by-round tracking, and checks the PDF rendering.
 ---
 
 # 발표 검토 흐름
@@ -16,12 +16,14 @@ description: Use when a Korean academic presentation (HTML deck + Korean spoken 
 **장 추출.** 매 회차, 검토할 판에서 다시 뽑는다.
 
 ```bash
-python $S/extract_deck.py deck.html script.md review/rev1/main --audience "학과 콜로키움, 학부생~교수, 15분"
-python $S/extract_deck.py backup.html backup_script.md review/rev1/backup --label B
+python $S/extract_deck.py deck.pptx script.md review/rev1/main --audience "학과 콜로키움, 학부생~교수, 15분"
+python $S/extract_deck.py backup.pptx backup_script.md review/rev1/backup --label B
 ```
 
-- 원고 md는 `## `로 시작하는 줄 하나가 한 장이다(덱 순서대로).
-- 장마다 `NN.txt`(화면 글+말)와 `NN.png`(투사 화면)가 생긴다. 화면 글은 HTML 파서로 뽑는다. 정규식으로 뽑으면 `<`나 `&nbsp;`가 깨져, 정확성 검토가 없는 오류를 보고한다.
+- 덱은 PPTX가 기본이고 HTML도 받는다.
+- 원고 md는 `## `로 시작하는 줄 하나가 한 장이다(덱 순서대로). PPTX는 원고 md를 빼면 발표자 노트를 그 장의 말로 쓴다. 덱 장 수와 원고의 `## ` 수가 다르다는 경고가 나오면 말이 다른 장에 붙은 것이므로, 원고를 맞추거나 노트로 다시 뽑는다.
+- PPTX의 숨긴 장은 뺀다. 장 번호는 숨긴 장을 빼고 센다.
+- 장마다 `NN.txt`(화면 글+말)와 `NN.png`(투사 화면)가 생긴다. 화면 글은 PPTX의 도형이나 HTML 파서에서 뽑는다. HTML을 정규식으로 뽑으면 `<`나 `&nbsp;`가 깨져, 정확성 검토가 없는 오류를 보고한다.
 - **그림은 필수다.** 그림과 말이 어긋나는 곳(색, 개수, 범례)은 그림을 본 청자만 잡는다. 글만 있는 `text.txt`(`listener_feed.py split`)는 그림을 만들 수 없을 때만 쓰고, 그 사실을 요약에 적는다.
 - 추출 끝의 PDF 검사에서 쪽 수가 안 맞거나 "bottom edge" 경고가 나오면, 검토 전에 먼저 본다.
 - `--audience`에는 행사·청중·길이만 쓴다. 연구 내용은 쓰지 않는다.
@@ -89,10 +91,10 @@ python $S/listener_feed.py status $R --deck $R/main
 ## 5. PDF 렌더링 확인 (넘기기 전 마지막)
 
 ```bash
-python $S/render_pdf.py deck.html
+python $S/render_pdf.py deck.pptx
 ```
 
-- 페이지 수가 HTML의 장 수와 같은지 본다.
+- 페이지 수가 덱의 장 수(숨긴 장 제외)와 같은지 본다.
 - "bottom edge" 경고가 난 장은 접촉 시트(`*.contact.png`)나 그 장 PNG를 열어, 글이 잘리거나 꼬리말과 겹치는지 눈으로 본다.
 - 한글 글꼴이 대체 글꼴로 바뀌지 않았는지 본다.
 - 확인한 뒤에만 넘긴다. 확인하지 못한 것이 있으면 그렇다고 적는다.

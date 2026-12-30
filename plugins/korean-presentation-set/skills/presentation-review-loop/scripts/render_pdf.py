@@ -1,16 +1,18 @@
 # -*- coding: utf-8 -*-
-"""Render an HTML deck to PDF with headless Edge or Chrome, then check it.
+"""Render a deck to PDF, then check it: PPTX with PowerPoint, HTML with headless Edge or Chrome.
 
-Checks: page count against the number of <section class="slide"> blocks, pages whose text runs into
+Checks: page count against the number of slides (hidden PPTX slides excluded; <section class="slide"> in HTML), pages whose text runs into
 the bottom edge (possible clipping), blank pages, and a contact sheet PNG of all pages for a visual look.
 
 Usage:
-    python render_pdf.py <deck.html> [--out deck.pdf] [--show-fragments] [--cols 4]
---show-fragments writes a temporary copy next to the deck that forces click-revealed items
+    python render_pdf.py <deck.pptx|deck.html> [--out deck.pdf] [--show-fragments] [--cols 4]
+A PPTX is opened as a temporary read-only copy, so a deck open in PowerPoint is not touched. The PDF shows
+each slide with every shape on it, whatever its animation. Windows with PowerPoint only.
+--show-fragments (HTML) writes a temporary copy next to the deck that forces click-revealed items
 (.frag, .fragment) visible, so the PDF shows every line.
 Needs: pymupdf (pip install pymupdf).
 """
-import argparse, io, os, re, shutil, subprocess, sys
+import argparse, io, os, re, shutil, subprocess, sys, tempfile
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -36,9 +38,51 @@ def browser():
     sys.exit('no Edge or Chrome found')
 
 
-def render(html_path, out=None, show_fragments=True):
-    """Print the deck to PDF. Returns (pdf path, number of slides in the HTML)."""
-    src = os.path.abspath(html_path)
+# Quit only the PowerPoint this script started: COM attaches to one that is already running.
+PPT = r"""
+$ErrorActionPreference = 'Stop'
+$running = [bool](Get-Process POWERPNT -ErrorAction SilentlyContinue)
+$app = New-Object -ComObject PowerPoint.Application
+try {
+  $deck = $app.Presentations.Open($env:DECK_IN, -1, 0, 0)
+  try { $deck.SaveAs($env:DECK_OUT, 32) } finally { $deck.Close() }
+} finally { if (-not $running -and $app.Presentations.Count -eq 0) { $app.Quit() } }
+"""
+
+
+def is_pptx(path):
+    return path.lower().endswith(('.pptx', '.pptm'))
+
+
+def shown_slides(path):
+    """Slides that are projected, in order (hidden ones left out)."""
+    from pptx import Presentation
+    return [s for s in Presentation(path).slides if s._element.get('show') not in ('0', 'false')]
+
+
+def render_pptx(src, out):
+    from pptx import Presentation
+    with tempfile.TemporaryDirectory() as tmp:
+        prs = Presentation(src)
+        ids = prs.slides._sldIdLst
+        for sid, s in zip(list(ids), list(prs.slides)):
+            if s._element.get('show') in ('0', 'false'):
+                ids.remove(sid)
+        copy, pdf = os.path.join(tmp, 'deck.pptx'), os.path.join(tmp, 'deck.pdf')
+        prs.save(copy)
+        r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-Command', PPT], capture_output=True,
+                           text=True, errors='replace', timeout=300, env=dict(os.environ, DECK_IN=copy, DECK_OUT=pdf))
+        if not os.path.exists(pdf):
+            sys.exit('PDF not written by PowerPoint\n' + r.stderr[-2000:])
+        shutil.copyfile(pdf, out)
+        return out, len(ids)
+
+
+def render(deck_path, out=None, show_fragments=True):
+    """Print the deck to PDF. Returns (pdf path, number of slides in the deck)."""
+    src = os.path.abspath(deck_path)
+    if is_pptx(src):
+        return render_pptx(src, os.path.abspath(out or os.path.splitext(src)[0] + '.pdf'))
     html = io.open(src, encoding='utf-8').read()
     expected = len(SLIDE.findall(html))
     target = src
@@ -63,7 +107,7 @@ def check(pdf, expected, cols=4):
     import pymupdf
     doc = pymupdf.open(pdf)
     print('PDF:', pdf)
-    print('pages %d, slides in HTML %d%s' % (len(doc), expected, '' if len(doc) == expected else
+    print('pages %d, slides in deck %d%s' % (len(doc), expected, '' if len(doc) == expected else
           '  <-- MISMATCH: a slide spills onto another page or print CSS is missing'))
     for i, page in enumerate(doc, 1):
         h = page.rect.height
@@ -93,13 +137,13 @@ def check(pdf, expected, cols=4):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('html'); p.add_argument('--out')
+    p.add_argument('deck'); p.add_argument('--out')
     p.add_argument('--no-fragments', dest='show_fragments', action='store_false',
                    help='print as the page loads, without forcing click-revealed items visible')
     p.add_argument('--show-fragments', dest='_legacy', action='store_true', help='(default; kept for older commands)')
     p.add_argument('--cols', type=int, default=4)
     a = p.parse_args()
-    pdf, expected = render(a.html, a.out, a.show_fragments)
+    pdf, expected = render(a.deck, a.out, a.show_fragments)
     check(pdf, expected, a.cols)
 
 
